@@ -88,8 +88,9 @@ MOTIONS = {
 <line x1="20" y1="120" x2="220" y2="120" stroke="{G}" stroke-width="4"/>
 <rect x="60" y="100" width="40" height="40" fill="none" stroke="{G}" stroke-width="3"/>
 <rect x="140" y="100" width="40" height="40" fill="none" stroke="{G}" stroke-width="3" transform="rotate(45 160 120)"/>
-<g><rect x="-10" y="-10" width="20" height="20" fill="{C}">
-<animate attributeName="fill" values="{C};{C};var(--accent);var(--accent);{C}" keyTimes="0;.25;.32;.75;1" dur="4s" repeatCount="indefinite"/>
+<g><rect x="-10" y="-10" width="20" height="20" fill="{C}"><animateTransform attributeName="transform" type="rotate" values="0;0;45;45;90" keyTimes="0;.62;.68;.95;1" dur="4s" repeatCount="indefinite"/></rect>
+<rect x="-10" y="-10" width="20" height="20" fill="var(--accent)" opacity="0">
+<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.25;.32;.75;1" dur="4s" repeatCount="indefinite"/>
 <animateTransform attributeName="transform" type="rotate" values="0;0;45;45;90" keyTimes="0;.62;.68;.95;1" dur="4s" repeatCount="indefinite"/></rect>
 <animateTransform attributeName="transform" type="translate" values="20 120;220 120" dur="4s" repeatCount="indefinite"/></g>"""),
 "prism": svg (f"""
@@ -111,13 +112,14 @@ MOTIONS = {
 <rect x="70" y="70" width="100" height="100" fill="var(--accent)" style="transform-origin:120px 120px;animation:spin 6s linear infinite">
 <animate attributeName="rx" values="0;50;0" dur="6s" repeatCount="indefinite"/></rect>"""),
 "blip": svg (f"""
-<rect x="20" y="160" width="200" height="4" fill="{G}"/>
-<rect x="20" y="100" width="40" height="40" fill="var(--accent)" style="animation:stutter 2.4s steps(1) infinite"/>
-{''.join (f'<rect x="{x}" y="176" width="10" height="10" transform="rotate(45 {x+5} 181)" fill="{G}"/>' for x in range (25, 220, 25))}"""),
+{''.join (f"""<g transform="rotate({i*15} 120 120)"><rect x="118" y="10" width="4" height="14" fill="{G}"><animateTransform attributeName="transform" type="rotate" values="0 120 17;0 120 17;90 120 17;90 120 17" keyTimes="0;{i/24*.5:.3f};{i/24*.5+.25:.3f};1" dur="4s" repeatCount="indefinite"/></rect></g>""" for i in range (24))}
+{''.join (f"""<circle cx="{120 + r*__import__("math").sin (k*__import__("math").pi/8):.1f}" cy="{120 - r*__import__("math").cos (k*__import__("math").pi/8):.1f}" r="4" fill="{C}"/><circle cx="{120 + r*__import__("math").sin (k*__import__("math").pi/8):.1f}" cy="{120 - r*__import__("math").cos (k*__import__("math").pi/8):.1f}" r="4" fill="var(--accent)" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.05;.2;1" dur="{d}s" begin="{k*d/16:.2f}s" repeatCount="indefinite"/></circle>""" for r, d in ((78, 4), (56, 3)) for k in range (16))}
+<polygon fill="var(--accent)" points="120,96 144,120 120,144 96,120"><animate attributeName="points" values="120,96 144,120 120,144 96,120;120,96 144,120 120,144 96,120;98,120 138,98 138,142 138,120;98,120 138,98 138,142 138,120;120,96 144,120 120,144 96,120" keyTimes="0;.4;.5;.9;1" dur="4s" repeatCount="indefinite"/></polygon>"""),
 "ionise": svg (f"""
 <rect x="70" y="70" width="100" height="100" fill="none" stroke="{G}" stroke-width="3" transform="rotate(45 120 120)"/>
-<rect x="85" y="85" width="70" height="70" fill="{C}" transform="rotate(45 120 120)">
-<animate attributeName="fill" values="{C};var(--accent);var(--accent);{C};var(--accent);{C};{C}" keyTimes="0;.08;.3;.34;.4;.46;1" dur="1.6s" calcMode="discrete" repeatCount="indefinite"/></rect>"""),
+<rect x="85" y="85" width="70" height="70" fill="{C}" transform="rotate(45 120 120)"/>
+<rect x="85" y="85" width="70" height="70" fill="var(--accent)" opacity="0" transform="rotate(45 120 120)">
+<animate attributeName="opacity" values="0;1;1;0;1;0;0" keyTimes="0;.08;.3;.34;.4;.46;1" dur="1.6s" calcMode="discrete" repeatCount="indefinite"/></rect>"""),
 "ripple": svg (f"""
 <g style="animation:bob 3.2s ease-in-out infinite"><rect x="90" y="78" width="60" height="60" fill="var(--accent)"/>
 <rect x="90" y="122" width="60" height="16" fill="{G}"/></g>
@@ -167,6 +169,24 @@ MOTIONS = {
 <polygon fill="{C}" points="70,70 100,70 110,26 120,70 170,70 170,140 214,150 170,160 170,170 132,170 124,214 116,170 70,170">
 <animate attributeName="points" dur="4s" repeatCount="indefinite" keyTimes="0;.15;.6;1"
  values="70,70 100,70 110,26 120,70 170,70 170,140 214,150 170,160 170,170 132,170 124,214 116,170 70,170;70,70 100,70 110,58 120,70 170,70 170,140 182,150 170,160 170,170 132,170 124,182 116,170 70,170;70,70 100,70 110,58 120,70 170,70 170,140 182,150 170,160 170,170 132,170 124,182 116,170 70,170;70,70 100,70 110,26 120,70 170,70 170,140 214,150 170,160 170,170 132,170 124,214 116,170 70,170"/></polygon>"""),
+"wilt": svg (f"""
+<line x1="40" y1="206" x2="200" y2="206" stroke="{G}" stroke-width="3"/>
+<g><animateTransform attributeName="transform" type="rotate" values="0 120 206;0 120 206;-38 120 206;0 120 206" keyTimes="0;.35;.85;1" dur="6s" repeatCount="indefinite"/>
+<line x1="120" y1="206" x2="120" y2="96" stroke="{C}" stroke-width="5"/>
+{''.join (f'<rect x="112" y="64" width="16" height="30" fill="var(--accent)" transform="rotate({a} 120 92)"><animate attributeName="height" values="6;30;30;18;6" keyTimes="0;.2;.6;.85;1" dur="6s" repeatCount="indefinite"/></rect>' for a in (0, 60, 120, 180, 240, 300))}
+<rect x="112" y="84" width="16" height="16" fill="{C}" transform="rotate(45 120 92)"/></g>
+{''.join (f'<rect x="-5" y="-5" width="10" height="10" fill="var(--accent)" opacity="0"><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.6;.65;1" dur="6s" begin="{b}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="{x} 70;{x} 70;{x+40} 200" keyTimes="0;.6;1" dur="6s" begin="{b}s" repeatCount="indefinite"/></rect>' for x, b in ((80, 0), (95, .4), (70, .8)))}"""),
+"mirage": svg (f"""
+<line x1="20" y1="180" x2="220" y2="180" stroke="{G}" stroke-width="3"/>
+<circle cx="120" cy="120" r="44" fill="var(--accent)"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;.25;.55;.9;1" dur="6s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="scale" additive="sum" values="1 1;1 1;1.06 .9;.95 1.08;1.06 .92;1 1" keyTimes="0;.3;.5;.65;.8;1" dur="6s" repeatCount="indefinite"/></circle>
+{''.join (f'<path d="M30 {y} Q75 {y-6} 120 {y} T210 {y}" fill="none" stroke="{C}" stroke-width="3"><animate attributeName="d" values="M30 {y} Q75 {y} 120 {y} T210 {y};M30 {y} Q75 {y} 120 {y} T210 {y};M30 {y} Q75 {y-9} 120 {y} T210 {y};M30 {y} Q75 {y+9} 120 {y} T210 {y};M30 {y} Q75 {y} 120 {y} T210 {y}" keyTimes="0;.3;.55;.8;1" dur="{1.5+i*.4}s" repeatCount="indefinite"/></path>' for i, y in enumerate ((196, 212)))}"""),
+"cinder": svg (f"""
+<line x1="20" y1="200" x2="220" y2="200" stroke="{G}" stroke-width="3"/>
+<circle cx="120" cy="140" r="40" fill="{C}"><animate attributeName="r" values="34;42;40;36;34" keyTimes="0;.06;.4;.8;1" dur="4s" repeatCount="indefinite"/></circle>
+<circle cx="120" cy="140" r="40" fill="var(--accent)" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.4;.8;1" dur="4s" repeatCount="indefinite"/><animate attributeName="r" values="34;42;40;36;34" keyTimes="0;.06;.4;.8;1" dur="4s" repeatCount="indefinite"/></circle>
+{''.join (f'<rect x="-4" y="-4" width="8" height="8" fill="var(--accent)" transform="rotate(45)" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.03;.25;1" dur="4s" repeatCount="indefinite"/><animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.25;1" path="M120 120 L{x} {y}"/></rect>' for x, y in ((60, 50), (120, 30), (180, 50), (200, 100), (40, 100)))}
+{''.join (f'<rect x="{x}" y="194" width="6" height="6" fill="{C}" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.6;.75;.95;1" dur="4s" repeatCount="indefinite"/></rect>' for x in range (84, 160, 12))}"""),
 }
 
 # --- Page shell ------------------------------------------------------------------
@@ -247,10 +267,10 @@ def build_start():
     ]
     tbl = "".join (f'<div class="row"><div class="rn">{title (n)}</div><div class="rv">{lcd (v.upper())}</div><div class="rd">{html.escape (d)}</div></div>' for n, v, d in rows)
     places = [
-        ("AUDIO FX", "Insert in an Audio FX slot on any audio or instrument track.", "QUiVER, REVERiE, BLiP, iONiSE, RiPPLE, iNHALE, iNTERLUDE, TWiRL, HiRAETH, iNFO, RELiC, SiLK"),
+        ("AUDIO FX", "Insert in an Audio FX slot on any audio or instrument track.", "QUiVER, REVERiE, iONiSE, RiPPLE, iNHALE, iNTERLUDE, TWiRL, HiRAETH, iNFO, RELiC, SiLK, WiLT, MiRAGE, CiNDER"),
         ("INSTRUMENT", "Load as the track's software instrument.", "BOREALiS"),
         ("MIDI FX", "Insert in the MIDI FX slot above the instrument. Its CC output reaches the instrument on the same track only.", "PiPELiNE"),
-        ("MIDI-CONTROLLED FX", "In Logic, load in a Software Instrument track's INSTRUMENT slot under AU MIDI-controlled Effects, then pick the audio source in the plug-in header's Side Chain menu.", "PRiSM, SYLLABLE"),
+        ("MIDI-CONTROLLED FX", "In Logic, load in a Software Instrument track's INSTRUMENT slot under AU MIDI-controlled Effects, then pick the audio source in the plug-in header's Side Chain menu.", "PRiSM, SYLLABLE, BLiP (on an audio track; pick a MIDI track in Side Chain to play its pads)"),
     ]
     pl = "".join (f'<div class="place"><h3>{title (k)}</h3><p>{html.escape (t)}</p><p class="who">{labelise (html.escape (w))}</p></div>' for k, t, w in places)
     body = f"""
@@ -281,7 +301,7 @@ def build_start():
 </div>
 
 <h2 class="sec">{mark()}<span>TEMPO AND TIMING</span></h2>
-<div class="card"><p>Anything rhythmic (sync rates, bar-length loops, sequencers) locks to the host's tempo <i>and</i> its position in the bar, so it lands in the same place every time you press play. Plug-ins that need to look ahead (iNTERLUDE, HiRAETH, SiLK) report their latency so your DAW lines everything up. iNHALE is the one exception: it delays by whole bars, and tells you how far to move your region.</p></div>
+<div class="card"><p>Anything rhythmic (sync rates, bar-length loops, sequencers) locks to the host's tempo <i>and</i> its position in the bar, so it lands in the same place every time you press play. Plug-ins that need to look ahead (iNTERLUDE, HiRAETH, SiLK, MiRAGE) report their latency so your DAW lines everything up. iNHALE is the one exception: it delays by whole bars, and tells you how far to move your region.</p></div>
 </section>"""
     page ("getting-started.html", "Getting Started · BB DSP Manuals", body, "start", st,
           "How to install BB DSP plug-ins and use their shared controls.")
