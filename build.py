@@ -139,6 +139,34 @@ MOTIONS = {
 <rect x="90" y="90" width="60" height="60" fill="var(--accent)" transform="rotate(45 120 120)">
 <animate attributeName="opacity" values=".2;1;1;.2" keyTimes="0;.4;.7;1" dur="5s" repeatCount="indefinite"/></rect>
 {''.join (f'<rect x="{117 + 70*dx}" y="{117 + 70*dy}" width="6" height="6" fill="var(--accent)"><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.6;.8;1" dur="5s" repeatCount="indefinite"/></rect>' for dx, dy in ((1,0),(-1,0),(0,1),(0,-1),(.7,.7),(-.7,.7),(.7,-.7),(-.7,-.7)))}"""),
+"syllable": svg (f"""
+<line x1="20" y1="190" x2="220" y2="190" stroke="{G}" stroke-width="3"/>
+{''.join (f'<circle cx="{x}" cy="172" r="{r}" fill="{C}"/>' for x, r in ((34,5),(62,10),(92,7),(120,12),(150,6),(178,10),(206,8)))}
+{''.join (f"""<circle cx="{x}" cy="172" r="{r}" fill="var(--accent)" opacity="0">
+<animate attributeName="cy" values="172;{y};{y};172" keyTimes="0;.15;.7;1" dur="4.8s" begin="{b}s" repeatCount="indefinite"/>
+<animate attributeName="r" values="{r};{r*2.6};{r*2.6};{r}" keyTimes="0;.15;.7;1" dur="4.8s" begin="{b}s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.75;1" dur="4.8s" begin="{b}s" repeatCount="indefinite"/></circle>"""
+ for x, r, y, b in ((62,10,96,0),(120,12,70,1.6),(178,10,110,3.2)))}"""),
+"info": svg (f"""
+{''.join (f'<rect x="117" y="22" width="6" height="14" fill="{G}" transform="rotate({i*30} 120 120)"/>' for i in range (12))}
+<g style="transform-origin:120px 120px"><animateTransform attributeName="transform" type="rotate" values="-4 120 120;4 120 120;-4 120 120" dur="6s" repeatCount="indefinite"/>
+<polygon fill="{C}" points="{' '.join (f'{120 + r*__import__("math").sin (i*__import__("math").pi/6):.1f},{120 - r*__import__("math").cos (i*__import__("math").pi/6):.1f}' for i, r in enumerate ((70,22,22,22,62,22,22,58,22,22,22,22)))}">
+<animate attributeName="points" dur="6s" repeatCount="indefinite" values="{';'.join (' '.join (f'{120 + r*__import__("math").sin (i*__import__("math").pi/6):.1f},{120 - r*__import__("math").cos (i*__import__("math").pi/6):.1f}' for i, r in enumerate (rs)) for rs in ((70,22,22,22,62,22,22,58,22,22,22,22),(22,22,66,22,22,60,22,22,22,62,22,22),(70,22,22,22,62,22,22,58,22,22,22,22)))}"/></polygon></g>
+<rect x="112" y="40" width="16" height="16" transform="rotate(45 120 48)" fill="var(--accent)"><animate attributeName="opacity" values="1;0;1" dur="6s" calcMode="discrete" repeatCount="indefinite"/></rect>"""),
+"relic": svg (f"""
+{''.join (f"""<rect x="{30 + c*24}" y="{66 + r*24}" width="16" height="16" fill="{C}" style="transform-origin:{38 + c*24}px {74 + r*24}px;transform-box:view-box">
+<animateTransform attributeName="transform" type="rotate" values="0;0;45;45;45" keyTimes="0;{k:.2f};{k+.08:.2f};.97;1" dur="9s" repeatCount="indefinite"/>
+<animate attributeName="width" values="16;16;11;4;0;16" keyTimes="0;{k:.2f};{k+.08:.2f};{k+.2:.2f};{k+.28:.2f};1" dur="9s" repeatCount="indefinite"/>
+<animate attributeName="height" values="16;16;11;4;0;16" keyTimes="0;{k:.2f};{k+.08:.2f};{k+.2:.2f};{k+.28:.2f};1" dur="9s" repeatCount="indefinite"/></rect>"""
+ for r in range (5) for c in range (8) for k in [((c*7 + r*13) % 17) / 17 * .6 + .02])}
+<rect x="24" y="60" width="4" height="124" fill="var(--accent)"><animate attributeName="x" values="24;212" dur="1.5s" repeatCount="indefinite"/></rect>"""),
+"silk": svg (f"""
+<polygon fill="var(--accent)" points="70,70 100,70 110,26 120,70 170,70 170,140 214,150 170,160 170,170 132,170 124,214 116,170 70,170">
+<animate attributeName="points" dur="4s" repeatCount="indefinite" keyTimes="0;.15;.6;1"
+ values="70,70 100,70 110,26 120,70 170,70 170,140 214,150 170,160 170,170 132,170 124,214 116,170 70,170;70,70 100,70 110,26 120,70 170,70 170,140 214,150 170,160 170,170 132,170 124,214 116,170 70,170;70,70 100,70 110,58 120,70 170,70 170,140 182,150 170,160 170,170 132,170 124,182 116,170 70,170;70,70 100,70 110,26 120,70 170,70 170,140 214,150 170,160 170,170 132,170 124,214 116,170 70,170"/></polygon>
+<polygon fill="{C}" points="70,70 100,70 110,26 120,70 170,70 170,140 214,150 170,160 170,170 132,170 124,214 116,170 70,170">
+<animate attributeName="points" dur="4s" repeatCount="indefinite" keyTimes="0;.15;.6;1"
+ values="70,70 100,70 110,26 120,70 170,70 170,140 214,150 170,160 170,170 132,170 124,214 116,170 70,170;70,70 100,70 110,58 120,70 170,70 170,140 182,150 170,160 170,170 132,170 124,182 116,170 70,170;70,70 100,70 110,58 120,70 170,70 170,140 182,150 170,160 170,170 132,170 124,182 116,170 70,170;70,70 100,70 110,26 120,70 170,70 170,140 214,150 170,160 170,170 132,170 124,214 116,170 70,170"/></polygon>"""),
 }
 
 # --- Page shell ------------------------------------------------------------------
@@ -215,14 +243,14 @@ def build_start():
         ("ON", "click", "Turns the plug-in or card on. Off passes the sound through untouched."),
         ("MIN", "click", "Folds a card down to just its animation."),
         ("PRESET", "click", "Header menu of factory sounds (on plug-ins that have them)."),
-        ("OPTIONS", "click", "Swaps the main page for the set-and-forget settings."),
+        ("OPTIONS / DETAILS", "click", "Opens the set-and-forget settings (BLiP calls it DETAILS)."),
     ]
     tbl = "".join (f'<div class="row"><div class="rn">{title (n)}</div><div class="rv">{lcd (v.upper())}</div><div class="rd">{html.escape (d)}</div></div>' for n, v, d in rows)
     places = [
-        ("AUDIO FX", "Insert in an Audio FX slot on any audio or instrument track.", "QUiVER, REVERiE, BLiP, iONiSE, RiPPLE, iNHALE, iNTERLUDE, TWiRL, HiRAETH"),
+        ("AUDIO FX", "Insert in an Audio FX slot on any audio or instrument track.", "QUiVER, REVERiE, BLiP, iONiSE, RiPPLE, iNHALE, iNTERLUDE, TWiRL, HiRAETH, iNFO, RELiC, SiLK"),
         ("INSTRUMENT", "Load as the track's software instrument.", "BOREALiS"),
         ("MIDI FX", "Insert in the MIDI FX slot above the instrument. Its CC output reaches the instrument on the same track only.", "PiPELiNE"),
-        ("MIDI-CONTROLLED FX", "In Logic, load in a Software Instrument track's INSTRUMENT slot under AU MIDI-controlled Effects, then pick the audio source in the plug-in header's Side Chain menu.", "PRiSM"),
+        ("MIDI-CONTROLLED FX", "In Logic, load in a Software Instrument track's INSTRUMENT slot under AU MIDI-controlled Effects, then pick the audio source in the plug-in header's Side Chain menu.", "PRiSM, SYLLABLE"),
     ]
     pl = "".join (f'<div class="place"><h3>{title (k)}</h3><p>{html.escape (t)}</p><p class="who">{labelise (html.escape (w))}</p></div>' for k, t, w in places)
     body = f"""
@@ -253,7 +281,7 @@ def build_start():
 </div>
 
 <h2 class="sec">{mark()}<span>TEMPO AND TIMING</span></h2>
-<div class="card"><p>Anything rhythmic (sync rates, bar-length loops, sequencers) locks to the host's tempo <i>and</i> its position in the bar, so it lands in the same place every time you press play. Plug-ins that need to look ahead (iNTERLUDE, HiRAETH) report their latency so your DAW lines everything up. iNHALE is the one exception: it delays by whole bars, and tells you how far to move your region.</p></div>
+<div class="card"><p>Anything rhythmic (sync rates, bar-length loops, sequencers) locks to the host's tempo <i>and</i> its position in the bar, so it lands in the same place every time you press play. Plug-ins that need to look ahead (iNTERLUDE, HiRAETH, SiLK) report their latency so your DAW lines everything up. iNHALE is the one exception: it delays by whole bars, and tells you how far to move your region.</p></div>
 </section>"""
     page ("getting-started.html", "Getting Started · BB DSP Manuals", body, "start", st,
           "How to install BB DSP plug-ins and use their shared controls.")

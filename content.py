@@ -55,7 +55,7 @@ dict(
         ("EXPRESSION CARDS", [
             ("GLIDE", "-", "-", "Portamento between notes, as pitch BEND or RETRIGGER, with a curve and per-voice channels."),
             ("VIBRATO", "-", "-", "Per-note vibrato over MPE. DELAY and FADE let it creep in; HUMANIZE keeps the voices apart."),
-            ("TUNER", "-", "-", "Plays in other tunings (just intonation and more) by bending each voice on its own channel."),
+            ("TUNER", "31 tunings", "-", "Plays in other tunings by bending each voice on its own channel. The TUNING menu is grouped by family: just intonation, ancient Greek, medieval and Renaissance meantones, Baroque well-temperaments, Arabic, Persian and Turkish scales, gamelan slendro and pelog, Thai, Highland bagpipe, the harmonic series and blues."),
             ("LFO", "-", "-", "A free or synced wave sent as CC, pitch bend or pressure. LEARN maps it to a target."),
             ("ENVELOPE", "-", "-", "A drawn breakpoint shape fired by each note, sent as CC, pitch bend or pressure."),
             ("STEP SEQUENCER", "-", "-", "A bar of steps that gates velocity, notes or sends CC each step."),
@@ -264,83 +264,97 @@ dict(
             ("LENGTH", "0-100", "100", "Loop length."),
             ("MODIFY", "0-100", "69", "Mode-dependent: slices, speed or stretch."),
             ("LOOP MIX", "0-100%", "100", "Level of the loop."),
-            ("OVERDUB", "ON / OFF", "OFF", "Layers new playing over the loop."),
+            ("OVERDUB", "ON / OFF", "OFF", "Records new playing into the loop."),
+            ("REFRESH", "ON / OFF", "ON", "While overdubbing, each pass replaces what was there, so the loop stays a fresh echo of what you play instead of piling up into a wash. Switch off to layer, with FADE setting how much each pass keeps."),
         ]),
         ("OPTIONS", [
             ("SYNC", "free or note values", "free", "Lock wet and loop times to the host tempo."),
             ("SPREAD / WIDTH", "-", "-", "Stereo spread of each channel and the overall width."),
             ("TRAILS", "ON / OFF", "ON", "Let the wet tail ring out when bypassed."),
-            ("TONE / FADE", "0-100%", "100", "Darkens the wet channel; fades each loop pass."),
+            ("TONE / FADE", "0-100%", "100", "Darkens the wet channel; with REFRESH off, FADE sets how much of the old loop each overdub pass keeps (0 erases it)."),
             ("BOUNCE", "OFF or a target", "OFF", "Automatically ramps one control with a chosen shape and depth."),
             ("SMOOTH CLOCK, DRY KILL, DIRECT", "-", "-", "Glide the clock, remove the dry signal, or send dry straight to the output."),
             ("OUTPUT", "-24 to +12 dB", "0", "Final level."),
         ]),
     ],
-    tips=["Catch a loop, then set ROUTING to LOOP and FREEZE the reverb for an instant ambient bed.", "A low CLOCK on the delay gives dark, tape-like echoes."],
+    tips=["Catch a loop, then set ROUTING to LOOP and FREEZE the reverb for an instant ambient bed.", "Leave REFRESH on and OVERDUB held for a loop that always follows what you just played.", "A low CLOCK on the delay gives dark, tape-like echoes."],
     specs=[("Type", "Audio effect (AU aufx), VST3, Standalone"), ("Input", "Mono or stereo"), ("Output", "Stereo")],
 ),
 # ---------------------------------------------------------------------------
 dict(
     slug="blip", name="BLiP", accent="#7B89B7", kind="fx", motion="blip",
-    tagline="A glitch effect and a looper in one: chop, scatter and stutter live playing or a caught loop.",
+    tagline="A glitch effect and a looper in one: stutter, chop and scatter live playing or a caught loop.",
     intro=[
         "BLiP is first a glitch effect. Six algorithms (MOSAIC, BLOCKS, INTERRUPT, ARP, HAZE and PATTERN), "
         "each with four variations, slice and rearrange what you play, locked to the host's beat.",
+        "BLOCKS and INTERRUPT are stutters that follow a repeating 16-step pattern, so the glitches land in the "
+        "same places bar after bar like a played part. EVOLVE lets the pattern drift a step at a time, REMIX "
+        "rolls a new one, and FREEZE holds the current step for as long as it is on.",
         "Behind it sits a looper that is always listening. Switch LOOP on and it catches the bars you just "
         "played. Two modifier slots then bend the loop (or the live signal) with speed, trims, scrambles, "
         "stutters and more, and eight undo layers keep your overdubs safe.",
     ],
-    images=[("blip_playing.webp", "The main page: glitch controls up top, the loop ring below."),
-            ("blip_modes.webp", "All the modifier modes, each with its own shape."),
-            ("blip_options.webp", "OPTIONS: length, ramp, dry and stability.")],
+    images=[("blip_playing.webp", "The main page: twelve controls, with the loop ring and the stutter pattern below."),
+            ("blip_details.webp", "DETAILS opens everything else underneath, leaving the main controls where they are."),
+            ("blip_modes.webp", "All the modifier modes, each with its own shape.")],
     quick=[
-        "Insert BLiP and pick an ALGORITHM and VARIATION.",
-        "Turn up ACTIVITY and MIX to hear the glitches.",
+        "Insert BLiP, pick an ALGORITHM (BLOCKS is a good start) and a VARIATION.",
+        "Turn up ACTIVITY and MIX to hear the glitches. Press REMIX until you like the pattern.",
+        "Raise EVOLVE to let the pattern change a little every bar.",
         "Switch LOOP on to catch what you just played; DUB to layer over it.",
-        "Pick modifiers in MOD A / MOD B and press their ON buttons.",
+        "Press DETAILS for the modifiers, loop speed and everything else.",
     ],
     how=[
+        ("Stutter pattern", "BLOCKS and INTERRUPT run a 16-step pattern on the TIME grid. Each step either lets the sound through or retriggers the moment it starts on, cutting in rather than piling on. ACTIVITY adds or removes stuttering steps without reshuffling the rest."),
+        ("Saved with the song", "The pattern is stored as a number, so it comes back with your session and with presets. REMIX picks a new one."),
+        ("EVOLVE", "At each bar line EVOLVE re-rolls a few steps, so the groove shifts a step here and there while staying a pattern. On MOSAIC, ARP, HAZE and PATTERN it wanders between the four variations instead."),
         ("Always listening", "There is no record button. With LENGTH in bars and the host playing, pressing LOOP just after a bar line catches the bars that just ended; later in a bar it waits for the next line."),
-        ("SOURCE", "Choose whether the glitch and the modifiers work on the LIVE input, the LOOP, or BOTH."),
-        ("Click-free edges", "Loop seams, punches, undos and slice jumps all fade, so edits stay clean."),
+        ("Click-free edges", "Loop seams, punches, undos, slice jumps and FREEZE releases all fade, so edits stay clean."),
     ],
     groups=[
-        ("GLITCH", [
+        ("MAIN PAGE", [
             ("ALGORITHM", "MOSAIC / BLOCKS / INTERRUPT / ARP / HAZE / PATTERN", "BLOCKS", "The kind of glitch."),
-            ("VARIATION", "A / B / C / D", "A", "A different take on the same idea."),
-            ("SOURCE", "LIVE / BOTH / LOOP", "BOTH", "What gets glitched."),
-            ("ACTIVITY", "0-100%", "50", "How busy the glitching is."),
-            ("REPEATS", "0-100%", "30", "How often slices repeat."),
-            ("SHAPE", "0-100%", "30", "The envelope on each slice."),
-            ("TIME", "0-100%", "60", "Slice size, locked to the beat."),
-            ("FILTER", "0-100%", "50", "Tone of the wet signal."),
+            ("VARIATION", "A / B / C / D", "A", "A different take on the same idea. On the stutters: A straight retriggers, B the slice before reversed, C pitch steps, D a mix of all three."),
+            ("ACTIVITY", "0-100%", "50", "How busy the glitching is. On the stutters, how many steps stutter and how many repeats they get."),
+            ("EVOLVE", "0-100%", "20", "How much the pattern (or the variation) wanders from bar to bar."),
+            ("TIME", "0-100%", "60", "Slice or step size, locked to the beat."),
             ("SPACE", "0-100%", "25", "Reverb around the glitches."),
             ("MIX", "0-100%", "50", "Dry against glitch."),
-        ]),
-        ("LOOP", [
             ("LOOP", "ON / OFF", "OFF", "Catches a loop and plays it."),
             ("DUB", "ON / OFF", "OFF", "Overdubs onto the loop. Each pass is an undo layer (up to 8)."),
+            ("UNDO", "-", "-", "Steps back through the overdub layers (REDO is in DETAILS)."),
+            ("FREEZE", "ON / OFF", "OFF", "Holds the current step, looping, in place of the sound. Release it and the sound comes straight back."),
+            ("REMIX", "-", "-", "Rolls a new stutter pattern."),
+        ]),
+        ("DETAILS: GLITCH", [
+            ("SOURCE", "LIVE / BOTH / LOOP", "BOTH", "What the glitch and the modifiers work on."),
+            ("REPEATS", "0-100%", "30", "How often slices repeat."),
+            ("SHAPE", "0-100%", "30", "The envelope on each slice. On the stutters, from a hard cut to a soft swell."),
+            ("FILTER", "0-100%", "50", "Tone of the wet signal."),
+        ]),
+        ("DETAILS: LOOP", [
             ("LOOP (knob)", "0-100%", "80", "Loop level."),
-            ("UNDO / REDO", "-", "-", "Steps back and forward through the overdub layers."),
+            ("SPEED", "25-400%", "100", "Tape speed, with quick 1/2X, 1X and 2X buttons and REV for reverse."),
             ("FADE", "0-100%", "0", "How much each pass fades away."),
-            ("SPEED %", "1/2X / 1X / 2X, REV", "100", "Tape speed, with quick 1/2X, 1X and 2X buttons and REV for reverse."),
-        ]),
-        ("MODIFIERS A / B", [
-            ("MODE", "see list", "OFF", "Smooth speed, step speed, dropper, trimmer, step trimmer, scrambler, filter, swapper, stutter, stretcher, stopper, pitcher, destroyer."),
-            ("AMOUNT", "0-100%", "50", "How strongly the modifier works."),
-            ("ON", "ON / OFF", "OFF", "Engages the slot; random patterns are re-rolled each time."),
-        ]),
-        ("OPTIONS", [
             ("LENGTH", "FREE / 1 / 2 / 4 / 8 BARS", "FREE", "Loop length in bars, or FREE seconds (LOOP S, 1-60 s)."),
-            ("RAMP", "OFF / UP / DOWN / UP DOWN / WIGGLE / RANDOM", "OFF", "Automatically moves the modifiers over RAMP S seconds."),
             ("MODE", "NORMAL / ADDITIVE", "NORMAL", "ADDITIVE prints the modifiers into the loop as you dub."),
             ("DRY", "0-100%", "100", "Level of the dry signal."),
             ("STABILITY", "0-100%", "0", "Adds tape wobble to the loop."),
+            ("REDO", "-", "-", "Steps forward again through undone layers."),
+        ]),
+        ("DETAILS: MODIFIERS A / B", [
+            ("MOD A / MOD B", "see list", "OFF", "Smooth speed, step speed, dropper, trimmer, step trimmer, scrambler, filter, swapper, stutter, stretcher, stopper, pitcher, destroyer."),
+            ("AMOUNT A / B", "0-100%", "50", "How strongly each modifier works."),
+            ("ON", "ON / OFF", "OFF", "Engages the slot; random patterns are re-rolled each time."),
+            ("RAMP", "OFF / UP / DOWN / UP DOWN / WIGGLE / RANDOM", "OFF", "Automatically moves the modifiers over RAMP S seconds."),
         ]),
     ],
-    tips=["PATTERN with high REPEATS on drums gives sequenced stutters.", "Put the pitcher on A and the stutter on B, SOURCE LIVE, for glitched leads with no loop at all."],
-    specs=[("Type", "Audio effect (AU aufx), VST3, Standalone"), ("Loop", "Up to 120 s, 8 undo layers"), ("Output", "Stereo")],
+    tips=["BLOCKS on drums with ACTIVITY 70 and EVOLVE 0 gives a stutter fill that repeats exactly every bar.",
+          "Hold FREEZE on the last beat of a phrase for an instant tape-stop-style hold.",
+          "Put the pitcher on A and the stutter on B, SOURCE LIVE, for glitched leads with no loop at all."],
+    specs=[("Type", "Audio effect (AU aufx), VST3, Standalone"), ("Loop", "Up to 120 s, 8 undo layers"), ("Pattern", "16 steps, saved with the session"), ("Output", "Stereo")],
 ),
+
 # ---------------------------------------------------------------------------
 dict(
     slug="ionise", name="iONiSE", accent="#476A6F", kind="fx", motion="ionise",
@@ -558,15 +572,16 @@ dict(
         ("Lookahead attack removal", "BOW looks 6 ms ahead to dip the gain before each pick attack, then swells the note in."),
         ("Ages with time", "FADE and DiSiNTEGRATE count each note's age by NOTE, PHRASE or BAR (from the host's position)."),
         ("Low end stays put", "DiSiNTEGRATE keeps everything below LOW HZ centred and un-chorused."),
+        ("BLOOM goes last", "The cards run in series, but BOW's BLOOM reverb is mixed in after DiSiNTEGRATE, lined up with the note, so you never get reverb into a reverb."),
     ],
     groups=[
         ("BOW", [
             ("BOW", "CELLO / VIOLA / BASS", "CELLO", "Character of the swell and bow noise."),
             ("TRIGGER", "EVERY / GAP", "EVERY", "Swell every note, or only after a gap. SENS sets detection."),
             ("SWELL MS", "20-4000 ms", "600", "Swell time."),
-            ("PRESSURE", "0-100%", "50", "Opens a low-pass, like pressing harder with the bow."),
-            ("NOISE", "0-100%", "35", "Bow grain made from the note itself."),
-            ("BLOOM", "0-100%", "45", "Reverb behind the bow."),
+            ("PRESSURE", "0-100%", "50", "Bow pressure: more sustain, a bowed buzz and a brighter tone."),
+            ("GRIT", "0-100%", "50", "Rosin scratch, pitched by the note's own waveform so it follows what you play. Finely graded: low settings are a faint grain, 100 is a strong scrape."),
+            ("BLOOM", "0-100%", "45", "Reverb behind the bow. It is added at the very end of the chain, so FADE and DiSiNTEGRATE never process it."),
             ("MIX", "0-100%", "100", "Card mix."),
         ]),
         ("FADE", [
@@ -592,4 +607,217 @@ dict(
     tips=["BOW alone on clean guitar is an instant volume-pedal swell.", "FADE by PHRASE makes the end of every line sound like an old memory."],
     specs=[("Type", "Audio effect (AU aufx), VST3, Standalone"), ("Latency", "576 samples at 48 kHz"), ("Output", "Stereo")],
 ),
+# ---------------------------------------------------------------------------
+dict(
+    slug="syllable", name="SYLLABLE", accent="#519E8A", kind="mfx", motion="syllable",
+    tagline="Sing in, then play the words: every key sings a syllable of your voice at that key's pitch.",
+    intro=[
+        "SYLLABLE is a vocal chopper you play from the keyboard. It listens to a voice, cuts it into syllables, "
+        "and each key you press sings one of them at that key's pitch. Hold a chord and the syllable is sung in "
+        "harmony, so one vocal take becomes a chopped hook you can perform.",
+        "The voice comes from one of three places: ROLLING (the last few bars, always moving on), CATCH (the bars "
+        "you keep when you press CATCH) or SAMPLE (an audio file you drop on the window). Pitch moves without "
+        "chipmunking the vowels, and every chop is brought to the same level so no key plays near-silence.",
+    ],
+    images=[("syllable_split_real.webp", "A real vocal cut into 31 syllables. The ringed one is the next to sing."),
+            ("syllable_chord.webp", "A chord: the syllable lifts out once per voice, placed by pitch."),
+            ("syllable_motion.webp", "How a played syllable lifts, squeezes, flips and shatters with the effects.")],
+    quick=[
+        "In Logic, create a Software Instrument track and load SYLLABLE in the INSTRUMENT slot (AU MIDI-controlled Effects).",
+        "In the plug-in window's header bar, choose your vocal track from Logic's Side Chain menu, or drop an audio file on the window and set SOURCE to SAMPLE.",
+        "With ORDER on SPLIT: a key from C1 to B2 picks the word, and keys from C3 up sing it.",
+        "Hold a chord with the right hand and tap left-hand keys to sing word after word in rhythm.",
+    ],
+    how=[
+        ("Finding syllables", "A new syllable starts where the voice rises out of silence, at the dip between syllables, or where the singer steps to a new note. SENS sets how small a dip or step counts. Breaths, room noise and stray 's' sounds are dropped or joined onto their word."),
+        ("Three ways to play", "SPLIT: the left hand chooses the word, the right hand sings it. NEXT: each key press moves on to the next syllable. RANDOM: each press picks one at random."),
+        ("Pitch that keeps the voice", "Syllables are re-pitched grain by grain, so the throat and vowel stay put while the note changes. FORMANT moves them on purpose."),
+        ("Saved with the song", "Caught bars and dropped samples are stored in the session, so they come back when you reopen it."),
+    ],
+    groups=[
+        ("SOURCE", [
+            ("SOURCE", "ROLLING / CATCH / SAMPLE", "ROLLING", "Where the voice comes from."),
+            ("LENGTH", "1 / 2 / 4 / 8 BARS", "2 BARS", "How much of the past ROLLING and CATCH hold (not used by SAMPLE)."),
+            ("CATCH", "-", "-", "Keeps the last LENGTH bars and plays from them."),
+            ("LOAD / CLEAR", "-", "-", "Pick an audio file (up to 30 s), or clear what is loaded. You can also drop a file on the window."),
+            ("SENS", "0-100%", "50", "How readily a new syllable is cut."),
+        ]),
+        ("PLAYING", [
+            ("ORDER", "NEXT / RANDOM / SPLIT", "SPLIT", "Which syllable each key sings."),
+            ("PLAY", "SHOT / GATE / HOLD", "GATE", "SHOT plays the whole syllable; GATE stops on release; HOLD freezes on the last strong vowel and plays the ending when you let go."),
+            ("TUNE", "HARD / NATURAL / RAW", "HARD", "HARD snaps to the key exactly; NATURAL keeps the singer's bends; RAW plays it as sung, moved by the key from middle C."),
+            ("ATTACK MS", "1-500 ms", "5", "Fade-in of each note."),
+            ("RELEASE MS", "5-2000 ms", "120", "Fade-out after release."),
+        ]),
+        ("COLOUR", [
+            ("FORMANT", "-12 to +12 st", "0", "Moves the vowel colour without moving the pitch: down for giant, up for tiny."),
+            ("STUTTER", "0-8", "0", "Re-strikes each syllable on a 1/32 grid."),
+            ("REVERSE", "0-100%", "0", "Chance each syllable plays backwards."),
+            ("CRUSH", "0-100%", "0", "Bit and sample-rate crush."),
+            ("SPREAD", "0-100%", "60", "How wide chord voices are spread in stereo."),
+            ("DRIFT CT", "0-50 cents", "8", "Small random detune per voice, for a looser choir."),
+            ("DRY", "0-100%", "0", "Lets the original voice through."),
+            ("OUTPUT DB", "-24 to +12 dB", "0", "Final level."),
+        ]),
+    ],
+    tips=["CATCH a sung line, then use SPLIT to rewrite its words into a new rhythm.",
+          "PLAY HOLD with TUNE NATURAL and a wide chord makes a sustained vocal pad.",
+          "SHOT with STUTTER 4 and REVERSE 30% is an instant glitchy vocal hook.",
+          "Up to 8 voices sound at once; the sustain pedal works."],
+    specs=[("Type", "MIDI-controlled effect (AU aumf), VST3, Standalone"), ("Input", "Side chain or the track's own audio; MIDI notes"), ("Voices", "8"), ("Output", "Stereo")],
+),
+# ---------------------------------------------------------------------------
+dict(
+    slug="info", name="iNFO", accent="#F6AE28", kind="fx", motion="info",
+    tagline="A listening plug-in: key, chord, note, tuning, tempo and loudness, read live from your audio.",
+    intro=[
+        "iNFO listens and tells you what it hears. Put it on any track or the master and it shows the key, the "
+        "chord, the single note being played (and how far it is from in tune), the tempo, the tuning of the whole "
+        "recording, and its loudness. It also writes out the chord sequence as the song plays.",
+        "Your audio passes through untouched. The listening happens on a separate thread, so it costs almost "
+        "nothing in the audio path.",
+    ],
+    images=[("info_song.webp", "A song playing: key, chord, tempo, tuning, loudness and the chord sequence so far."),
+            ("info_note.webp", "A single note: its name and how many cents it is off."),
+            ("info_min.webp", "MIN keeps the top row of readouts and the shape.")],
+    quick=[
+        "Insert iNFO on a track or bus and press play.",
+        "Read the KEY, CHORD, NOTE and TEMPO wells at the top.",
+        "Watch the CHORD SEQUENCE fill in. Press RESET to start again at a new section.",
+        "Press COPY to put everything on the clipboard as plain text.",
+    ],
+    how=[
+        ("One note or a chord", "A clear single pitch shows in NOTE with its cents; several notes show as a CHORD. A note's own overtones are not mistaken for a chord."),
+        ("Tuning", "TUNING HZ is where the recording's A sits (for example 443 Hz), and the small number is how many cents that is from REF HZ."),
+        ("Tempo", "Read from the rhythm of the audio, not from the host. BPM RANGE picks the octave, so a song at 70 or 140 has one answer."),
+        ("Loudness", "LOUDNESS LUFS is the integrated loudness since the last reset; LAST 3 SEC LUFS is the short-term level; PEAK DB the highest sample."),
+        ("The shape", "Twelve corners, a fifth apart. A corner reaches out as its note sounds; grey marks outside show the key's scale; accent marks show the chord, with a diamond on the root. It tilts with the tuning and jumps on each hit."),
+    ],
+    groups=[
+        ("READOUTS", [
+            ("KEY", "-", "-", "The key of the music so far."),
+            ("CHORD", "-", "-", "The chord sounding now."),
+            ("NOTE", "-", "-", "A single note and its cents against REF HZ."),
+            ("TEMPO BPM", "-", "-", "The tempo heard in the audio."),
+            ("TUNING HZ", "-", "-", "Where A4 sits in the recording."),
+            ("LOUDNESS LUFS / LAST 3 SEC LUFS / PEAK DB", "-", "-", "Integrated loudness, short-term loudness and sample peak."),
+            ("CHORD SEQUENCE", "-", "-", "Every chord change heard since the last reset."),
+        ]),
+        ("SETTINGS", [
+            ("NOTE NAMES", "AUTO / SHARP / FLAT", "AUTO", "AUTO spells notes to suit the key."),
+            ("CHORDS", "SIMPLE / FULL", "FULL", "SIMPLE: major and minor only. FULL adds 5, dim, aug, sus2, sus4, 7, maj7 and min7."),
+            ("BPM RANGE", "60-120 / 80-160 / 100-200", "80-160", "The tempo octave to report in."),
+            ("RESET", "-", "-", "Clears the key, sequence and loudness and starts listening again."),
+            ("COPY", "-", "-", "Copies all the readouts as text."),
+            ("REF HZ", "400-480 Hz", "440", "Your reference A for NOTE and TUNING."),
+            ("GATE DB", "-80 to -20 dB", "-50", "Below this level iNFO stops listening, so tails and noise don't count."),
+            ("STEADY MS", "50-999 ms", "300", "How long a chord must hold before it is added to the sequence."),
+            ("ON", "ON / OFF", "ON", "Off holds the readouts where they are."),
+        ]),
+    ],
+    tips=["Put it on a reference track to find its key and tempo before you start writing.",
+          "Raise STEADY MS on busy, strummed parts so passing chords don't clutter the sequence.",
+          "If a sample sounds slightly out with your synths, TUNING HZ tells you how far to retune."],
+    specs=[("Type", "Audio effect (AU aufx), VST3, Standalone"), ("Audio", "Passes through untouched"), ("Latency", "None")],
+),
+# ---------------------------------------------------------------------------
+dict(
+    slug="relic", name="RELiC", accent="#519E8A", kind="fx", motion="relic",
+    tagline="A tape loop that slowly wears away, flake by flake, until only a husk is left.",
+    intro=[
+        "RELiC plays your audio from a loop of old tape whose coating crumbles each time it passes the head. "
+        "Small holes appear, grow and join, the sound dulls and wobbles, and over minutes the loop turns into a "
+        "fragile husk of fragments. A reverb behind it smooths the ruins into a wash.",
+        "In LOOP mode you capture a few bars and listen to them decay. In LIVE mode your playing runs through a "
+        "worn loop that keeps on decaying, with ECHO leaving earlier passes on the tape.",
+    ],
+    images=[("relic_wearing.webp", "The loop as a block of tape: squares are fresh, diamonds worn, dots nearly gone."),
+            ("relic_transients.webp", "TRANSIENTS on: the hits (triangles) hold on longest."),
+            ("relic_motion.webp", "A cell's life, from fresh coating to gone."),
+            ("relic_live.webp", "LIVE mode.")],
+    quick=[
+        "Insert RELiC on a track, bus or send.",
+        "In LOOP mode set BARS and press CAPTURE. With the host playing it starts on the next bar line.",
+        "Let it play. EROSION sets how fast it wears; at the default 35 a 4-bar loop is a husk in about four and a half minutes.",
+        "Press RESTORE TAPE for fresh coating, or CAPTURE again for new audio.",
+    ],
+    how=[
+        ("Damage that stays put", "Holes never heal and never move, so each pass sounds like the last one with a little more missing."),
+        ("Holes spread", "CLUSTER makes damage grow from existing holes, as real tape crumbles at its edges. At 0 it wears in scattered pinholes."),
+        ("A husk, not silence", "About a third of the tape keeps a scrap of coating, so the end is a quiet ghost of the loop."),
+        ("TRANSIENTS", "Hits wear at under a third of the rate and holes don't spread into them, so drums and plucks are the last thing to go."),
+        ("No clicks", "The loop seam, every hole, re-captures and restores all fade."),
+    ],
+    groups=[
+        ("TAPE", [
+            ("MODE", "LOOP / LIVE", "LOOP", "Capture a loop and let it decay, or run your playing through a decaying loop."),
+            ("TRANSIENTS", "ON / OFF", "OFF", "Keeps hits longest."),
+            ("BARS", "1-16 bars", "4", "Loop length."),
+            ("EROSION", "0-100%", "35", "How fast the coating wears. 0 freezes the damage where it is."),
+            ("CLUSTER", "0-100%", "60", "How much damage spreads from existing holes."),
+            ("WEAR", "0-100%", "60", "How dull worn tape gets before it drops out."),
+            ("WOW", "0-100%", "25", "Pitch wobble, deeper as the tape decays."),
+            ("HISS", "0-100%", "20", "Tape hiss and crackle at the flake edges."),
+            ("ECHO", "0-100%", "50", "LIVE only: how much of each earlier pass stays on the tape."),
+            ("CAPTURE", "-", "-", "Records BARS bars into the loop."),
+            ("RESTORE TAPE", "-", "-", "Fresh coating on the same audio."),
+        ]),
+        ("REVERB", [
+            ("SPACE", "0-100%", "45", "Size of the reverb."),
+            ("DECAY S", "0.5-20 s", "6", "Reverb length."),
+            ("MIX", "0-100%", "50", "Dry against tape and reverb."),
+        ]),
+    ],
+    tips=["THE LONG HOUR preset on a held synth chord is a slow, evolving ambient piece.",
+          "LIVE mode with 1 bar and high ECHO is a broken tape delay.",
+          "Try TRANSIENTS on a drum loop: the cymbals and tails flake away and the hits remain.",
+          "The captured loop is not yet saved with the session, so bounce anything you want to keep."],
+    specs=[("Type", "Audio effect (AU aufx), VST3, Standalone"), ("Loop", "1-16 bars"), ("Output", "Stereo")],
+),
+# ---------------------------------------------------------------------------
+dict(
+    slug="silk", name="SiLK", accent="#B07BAC", kind="fx", motion="silk",
+    tagline="Smooths harsh resonances as they happen, cutting only the frequencies that stick out.",
+    intro=[
+        "SiLK is a dynamic resonance smoother. Many times a second it looks at the whole spectrum, finds the "
+        "frequencies that poke out above their neighbours (whistles, harsh vocal peaks, boxy room tones, ringing "
+        "guitar notes) and pulls just those down, only while they are there.",
+        "Unlike an EQ it moves with the music: a note that rings out is tamed, and the same frequency is left "
+        "alone the moment it stops being a problem.",
+    ],
+    images=[("silk_expanded.webp", "The square is your sound; the lilac tips are what SiLK is shaving off right now."),
+            ("silk_states.webp", "Off, then more depth, HARD mode, DELTA, and bypass.")],
+    quick=[
+        "Insert SiLK on a vocal, guitar, bus or anything that sounds harsh.",
+        "Start from a preset such as DE-HARSH VOCAL or TAME GUITAR.",
+        "Raise DEPTH until the harshness goes, then back off a little.",
+        "Switch DELTA on to hear only what is being removed.",
+    ],
+    how=[
+        ("Peaks against their neighbours", "Each frequency is compared with the level around it. SELECTIVITY sets how wide that neighbourhood is: low settings catch broad build-ups, high settings only narrow whistles."),
+        ("Only when needed", "ATTACK and RELEASE set how fast a cut arrives and lets go, so SiLK follows the music rather than holding a fixed EQ."),
+        ("Reading the shape", "Pitch runs round the square's edge, lows at the bottom-left, highs along the bottom. Anything that sticks out bristles into a spike, and the lilac tips are being cut. The more SiLK takes off, the rounder the corners get."),
+        ("Latency", "SiLK looks at the sound in short slices, which delays it by 1024, 2048 or 4096 samples depending on RESOLUTION. It reports this so your DAW lines everything up."),
+    ],
+    groups=[
+        ("MAIN", [
+            ("MODE", "SOFT / HARD", "SOFT", "SOFT cuts gently; HARD pulls peaks down further."),
+            ("RESOLUTION", "LOW / MID / HIGH", "MID", "Frequency detail. HIGH is finer but slower to react and adds more latency."),
+            ("DELTA", "ON / OFF", "OFF", "Plays only what is being removed."),
+            ("DEPTH", "0-100%", "50", "How far peaks are pulled down (up to 24 dB)."),
+            ("SELECTIVITY", "0-100%", "50", "From broad build-ups (2 octaves) to only sharp peaks (1/6 octave)."),
+            ("SHARPNESS", "0-100%", "50", "From wide, gentle cuts to narrow, surgical ones."),
+            ("ATTACK MS", "0.5-50 ms", "5", "How fast a cut arrives."),
+            ("RELEASE MS", "10-500 ms", "80", "How fast it lets go."),
+            ("LINK", "0-100%", "100", "Stereo link: 0 treats left and right on their own; 100 gives both sides the deeper cut."),
+            ("MIX", "0-100%", "100", "Dry against smoothed."),
+            ("TRIM DB", "-12 to +12 dB", "0", "Output level."),
+        ]),
+    ],
+    tips=["KILL THE WHISTLE (HARD, high selectivity and sharpness) removes feedback-like rings and nothing else.",
+          "On a mix bus use low DEPTH and SELECTIVITY with a slow RELEASE for gentle glue.",
+          "Use DELTA while setting SELECTIVITY: you should hear only the harsh part, not the body of the sound."],
+    specs=[("Type", "Audio effect (AU aufx), VST3, Standalone"), ("Latency", "1024 / 2048 / 4096 samples"), ("Output", "Mono or stereo")],
+),
+
 ]
