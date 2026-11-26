@@ -38,6 +38,8 @@ dict(
     groups=[
         ("NOTE CARDS", [
             ("INPUT", "C-2 to G8", "full", "Sets the key range PiPELiNE listens to. Notes inside the range go down the chain; notes outside skip it."),
+            ("PADS FROM", "OFF or a note", "OFF", "Top bar. The 18 notes from here up are pads, one per grid cell in reading order: holding a pad holds that card off, and letting go brings it straight back. Pad notes never reach the instrument."),
+            ("PRESET", "FACTORY / YOURS / SAVE AS", "-", "Top bar. 12 factory chains (such as NEO-SOUL MELODY, LO-FI STRUM, EUCLID POLYRHYTHM, HARMONY WANDER), your own saved ones, and SAVE AS to keep the current grid."),
             ("NOTE REPEATER", "1/1 to 1/64", "-", "Repeats each note at the chosen division. REPEATS, VEL RAMP and PITCH RAMP make the repeats fade, swell or climb."),
             ("RANDOMISER / TRANSPOSER", "0-100%", "-", "Remaps an input range to an output range and snaps the result to a key and scale. RANDOMISE AMOUNT adds controlled chaos."),
             ("CHORD TRIGGER", "-", "-", "One finger plays a whole chord in a key and style. Switch to PROGRESSION SEQUENCER to step through a progression."),
@@ -49,7 +51,7 @@ dict(
         ]),
         ("GENERATORS", [
             ("BROWNIAN", "-", "-", "A random walk of notes in a key. BIAS leans it up or down, MAX STEP limits the leap, and LENGTH loops the walk every few bars."),
-            ("MELODIFIER", "-", "-", "Draw or load a phrase in the piano-roll grid, then play it from held notes. EVOLVE and VARY change it a little every pass."),
+            ("MELODIFIER", "-", "-", "Draw or load a phrase in the piano-roll grid, then play it from held notes. EVOLVE and VARY change it a little every pass. COMPLEXITY thins the phrase one note at a time and brings back exactly the same notes when turned up; REMIX picks a new order. Thinned notes show as outlines."),
             ("EUCLIDEAN", "-", "-", "Five lanes of evenly spread rhythms. Each lane has STEPS, HITS, ROTATE and its own note."),
         ]),
         ("EXPRESSION CARDS", [
@@ -63,6 +65,7 @@ dict(
     ],
     tips=[
         "Strummer straight after Chord Trigger turns one finger into a strummed guitar part.",
+        "Set PADS FROM to C1 and use the bottom keys to drop cards in and out live, like muting tracks.",
         "Brownian into Quantizer into Harmonizer makes endless in-key counter-melodies.",
         "MPE cards (Glide, Vibrato, Tuner) need an instrument that accepts one note per channel.",
     ],
@@ -88,6 +91,7 @@ dict(
         "Use LEAD to keep your own voice (DRY or TUNED) on top of the chord, or OFF for chord voices only.",
     ],
     how=[
+        ("Presets", "12 factory settings in the PRESET menu in the header."),
         ("Voice from the side chain", "PRiSM listens to the side-chain input, not the track it sits on. The track itself only supplies the MIDI."),
         ("Pure tuning", "TUNING JUST tunes the chord voices to pure intervals against each other, so they ring together without beating."),
         ("No dropouts", "The CRYSTAL voices follow the loudness of your voice rather than a pitch tracker, so breathy or quiet singing does not drop out."),
@@ -138,6 +142,7 @@ dict(
         "Drag an audio file onto the window to turn it into a drone.",
     ],
     how=[
+        ("Presets", "12 factory sounds in the PRESET menu in the header."),
         ("Fixed map", "Every pitch has its own place on screen, so chords and drones are readable at a glance."),
         ("Drawn tones snap", "Clicked tones snap to the nearest semitone between C1 and C10."),
         ("Audio to drone", "A dropped file is scanned for up to 12 prominent semitones; when a pitch is already in the drone, the louder level wins."),
@@ -239,13 +244,14 @@ dict(
     quick=[
         "Insert REVERiE on any track and play.",
         "Pick a WET mode and set its TIME and MODIFY.",
-        "Tap the LOOP footswitch to catch the last couple of seconds as a loop.",
+        "Tap the LOOP footswitch to catch the last couple of seconds as a loop. Press CATCH to grab a new one over it.",
         "Lower CLOCK for longer, lo-fi time.",
     ],
     how=[
         ("Footswitches", "Each card's ON button is a footswitch: tap to toggle, hold for a moment to FREEZE (WET) or DUB (LOOP) only while held."),
         ("Touch pads", "Each animation is an XY pad. Drag to move two controls at once; hold SHIFT for fine moves; double-click to reset."),
         ("Everything smoothed", "Mode changes, freezes, overdubs and routing changes crossfade, so nothing clicks."),
+        ("Always listening", "The looper's memory records all the time, even while a loop plays, so a new catch starts at once. Each catch slides its ends a few milliseconds onto the quietest moments, so loops start and end cleanly."),
     ],
     groups=[
         ("WET", [
@@ -265,6 +271,7 @@ dict(
             ("LENGTH", "0-100", "100", "Loop length."),
             ("MODIFY", "0-100", "69", "Mode-dependent: slices, speed or stretch."),
             ("LOOP MIX", "0-100%", "100", "Level of the loop."),
+            ("CATCH", "-", "-", "Catches a fresh loop over the one playing, crossfaded with no gap; with the loop off it switches it on. With SYNC set and the host playing it takes the bar just ended (if pressed early) or waits for the next line, and blinks while waiting."),
             ("OVERDUB", "ON / OFF", "OFF", "Records new playing into the loop."),
             ("REFRESH", "ON / OFF", "ON", "While overdubbing, each pass replaces what was there, so the loop stays a fresh echo of what you play instead of piling up into a wash. Switch off to layer, with FADE setting how much each pass keeps."),
         ]),
@@ -594,6 +601,7 @@ dict(
     how=[
         ("Lookahead attack removal", "BOW looks 6 ms ahead to dip the gain before each pick attack, then swells the note in."),
         ("Ages with time", "FADE and DiSiNTEGRATE count each note's age by NOTE, PHRASE or BAR (from the host's position). A rest resets the clock, so a note after a pause always starts fresh."),
+        ("Hears every new note", "New-note ears listen for every new note (a fresh attack, a new pitch played legato, a quieter note after a loud one) and restart the clock right on its attack. The chain runs 10 ms behind to do this, and reports it so your DAW lines everything up."),
         ("Low end stays put", "DiSiNTEGRATE keeps everything below LOW HZ centred and un-chorused."),
         ("BLOOM goes last", "The cards run in series, but BOW's BLOOM reverb is mixed in after DiSiNTEGRATE, lined up with the note, so you never get reverb into a reverb."),
     ],
@@ -611,7 +619,7 @@ dict(
             ("TAPE", "CASSETTE / REEL / VHS", "CASSETTE", "Kind of wear."),
             ("AGE BY", "NOTE / PHRASE / BAR", "NOTE", "What resets the clock."),
             ("AGE MS", "100-9999 ms", "3000", "How long until fully aged."),
-            ("WARBLE", "0-100%", "40", "Wow and flutter, eased in so new notes start steady."),
+            ("WARBLE", "0-100%", "40", "Worn-tape drift: the pitch wanders to random places at uneven times, plus flutter. Eased in, so new notes start steady."),
             ("DULL", "0-100%", "45", "Treble loss."),
             ("HISS", "0-100%", "25", "Gated tape hiss."),
             ("WEAR", "0-100%", "15", "Saturation and dropouts."),
@@ -622,13 +630,13 @@ dict(
             ("MELT BY", "NOTE / PHRASE / BAR", "NOTE", "What resets the melt."),
             ("RATE / DEPTH", "0-100%", "30 / 50", "Chorus speed and depth."),
             ("MELT MS", "100-9999 ms", "2500", "Time until the chorus melts into a wash."),
-            ("WASH", "0-100%", "60", "How much melts."),
+            ("WASH", "0-100%", "60", "How much melts. As it melts the chorus also smears, blurring into the wash rather than just fading into it."),
             ("LOW HZ", "20-400 Hz", "120", "Below this stays centred and dry."),
             ("MIX", "0-100%", "100", "Card mix."),
         ]),
     ],
     tips=["BOW alone on clean guitar is an instant volume-pedal swell.", "FADE by PHRASE makes the end of every line sound like an old memory."],
-    specs=[("Type", "Audio effect (AU aufx), VST3, Standalone"), ("Latency", "576 samples at 48 kHz"), ("Output", "Stereo")],
+    specs=[("Type", "Audio effect (AU aufx), VST3, Standalone"), ("Latency", "About 22 ms (reported)"), ("Output", "Stereo")],
 ),
 # ---------------------------------------------------------------------------
 dict(
@@ -778,8 +786,8 @@ dict(
             ("BARS", "1-16 bars", "4", "Loop length."),
             ("EROSION", "0-100%", "35", "How fast the coating wears. 0 freezes the damage where it is."),
             ("CLUSTER", "0-100%", "60", "How much damage spreads from existing holes."),
-            ("WEAR", "0-100%", "60", "How dull worn tape gets before it drops out."),
-            ("WOW", "0-100%", "25", "Pitch wobble, deeper as the tape decays."),
+            ("WEAR", "0-100%", "60", "How dull worn tape gets before it drops out. Damaged tape also dips in level now and then; fresh tape never does."),
+            ("WOW", "0-100%", "25", "Worn-tape drift: the pitch wanders to random places every 80-220 ms, up to about 40 cents on ruined tape. Deeper as the tape decays."),
             ("HISS", "0-100%", "20", "Tape hiss and crackle at the flake edges."),
             ("ECHO", "0-100%", "50", "LIVE only: how much of each earlier pass stays on the tape."),
             ("CAPTURE", "-", "-", "Records BARS bars into the loop."),
@@ -864,7 +872,7 @@ dict(
     how=[
         ("One life for all three", "LIFE counts each note's age, and every card responds to the same clock. SEASON sets what resets it: each NOTE, each PHRASE, or each BAR (from the host's position)."),
         ("Fresh after a rest", "When the sound dies away the clock goes back to zero, so a note after a pause always starts as a bud."),
-        ("No latency", "WiLT works without lookahead, so it can be played live."),
+        ("Hears every new note", "New-note ears listen for every new note (a fresh attack, a new pitch played legato, a quieter note after a loud one) and restart the clock right on its attack. WiLT runs 10 ms behind to do this, and reports it so your DAW lines everything up."),
     ],
     groups=[
         ("HEADER", [
@@ -905,7 +913,7 @@ dict(
     tips=["DROOP alone with SAG 1200 and a SUDDEN curve is a tape-stop on every held note.",
           "SEASON BAR makes the whole band bloom and wilt in time with the bars (try A BLOOM A BAR).",
           "DANDELION (BLOSSOM only, WILD variety) turns a single note into a shimmering cloud."],
-    specs=[("Type", "Audio effect (AU aufx), VST3, Standalone"), ("Latency", "None"), ("Output", "Stereo")],
+    specs=[("Type", "Audio effect (AU aufx), VST3, Standalone"), ("Latency", "About 10 ms (reported)"), ("Output", "Stereo")],
 ),
 # ---------------------------------------------------------------------------
 dict(
@@ -924,7 +932,7 @@ dict(
     quick=["Insert MiRAGE on a lead, pad, vocal or guitar.", "Play short notes: nothing happens. Hold a long one: it heats up.", "Set HORIZON for how long a note must ring first, and RISE for how quickly it heats.", "Try DESERT ROAD or LONG EXPOSURE."],
     how=[
         ("Heat", "Heat is how far a note has rung past HORIZON, rising to full over RISE. HEAT BY sets what starts a fresh, cold note: each NOTE, each PHRASE or each BAR."),
-        ("Fresh after a rest", "After a silence the heat starts from zero, so a new note is always clear at first."),
+        ("Fresh every note", "The heat restarts at every new note, not just after a silence: new-note ears listen for every new note (a fresh attack, a new pitch played legato, a quieter note after a loud one) and restart the clock right on its attack. MiRAGE runs 10 ms behind to do this, and reports it so your DAW lines everything up."),
         ("Low end stays put", "WAVER keeps everything below LOW HZ steady and centred."),
     ],
     groups=[
@@ -965,7 +973,7 @@ dict(
     tips=["HALO (SHIMMER only) turns held vocal notes into a glassy octave choir.",
           "A short HORIZON with a fast RISE (try FEVER) makes even quick phrases shiver.",
           "HEAT BY BAR lets each bar of a pad heat up and reset in time with the song."],
-    specs=[("Type", "Audio effect (AU aufx), VST3, Standalone"), ("Latency", "About 7 ms (reported)"), ("Output", "Stereo")],
+    specs=[("Type", "Audio effect (AU aufx), VST3, Standalone"), ("Latency", "About 17 ms (reported)"), ("Output", "Stereo")],
 ),
 # ---------------------------------------------------------------------------
 dict(
@@ -1025,6 +1033,88 @@ dict(
           "VALVE WARMTH (GLOW only) is a gentle saturator that warms up as a song builds.",
           "ASH with a long COOL turns reverb tails and sustained chords into crumbling lo-fi."],
     specs=[("Type", "Audio effect (AU aufx), VST3, Standalone"), ("Latency", "None"), ("Output", "Stereo")],
+),
+
+# ---------------------------------------------------------------------------
+dict(
+    slug="flicker", name="FLiCKER", accent="#F26419", kind="mfx", motion="flicker",
+    tagline="Stutter house in one place: beat repeats, gate and pump, and delay or reverb throws, all played from the mod wheel.",
+    intro=[
+        "FLiCKER puts the classic stutter-house moves side by side. STUTTER repeats a slice of the beat, GATE + "
+        "PUMP chops and ducks the sound in rhythm, and THROW sends bits of it into a delay or reverb that rings out.",
+        "The MACROS card ties them to your mod wheel. Each of its four slots picks a control and a shape, and moving "
+        "the wheel scrubs along that shape: one push can raise the stutter chance, speed up the repeats, tighten the "
+        "gate and open the throw all at once. The knobs themselves never move, so letting go of the wheel puts "
+        "everything back.",
+    ],
+    images=[("flicker_editor.webp", "STUTTER, GATE + PUMP and THROW on top, the four MACROS slots below, each showing its shape and where the wheel is."),
+            ("flicker_drawn.webp", "A DRAWN shape: drag on a slot to draw your own curve."),
+            ("flicker_minimised.webp", "Every card minimised.")],
+    quick=[
+        "In Logic, insert FLiCKER on an audio track (AU MIDI-controlled Effects), and pick the MIDI track with your keyboard in the plug-in header's Side Chain menu so it gets the mod wheel.",
+        "Pick a preset such as VOCAL CHOP, BUILD ROLL or PUMP HOUSE.",
+        "Push the mod wheel up and down. Watch each macro slot's marker move along its shape.",
+        "Turn the MIDI switch on if you want notes to start the effect and play it only while held.",
+    ],
+    how=[
+        ("Locked to the beat", "Stutters, gates, pumps, throws and AUTO sweeps all follow the host's tempo and bar position, with 22 rates from 2 bars to 1/128 (dotted and triplet included)."),
+        ("Macros add, never move", "A macro adds its shape on top of the knob's own value. RATE targets use FROM and TO instead: the wheel sweeps from FROM (the knob, or a set rate) to TO in musical steps."),
+        ("AUTO", "A slot can scrub its shape by itself at its own RATE: FORWARD, REVERSE or PING-PONG. The wheel then sets how far it reaches."),
+        ("MIDI mode", "With MIDI on, each note restarts everything from its downbeat and the effect plays only while the note is held. In between you hear the dry sound, and throw tails ring on."),
+    ],
+    groups=[
+        ("STUTTER", [
+            ("RATE", "2/1 to 1/128", "1/16", "Length of the repeated slice."),
+            ("EVERY", "1/4 BEAT to 4 BARS", "1 BAR", "How often a stutter may happen."),
+            ("PLACE", "START / END", "END", "At the start or the end of each EVERY."),
+            ("CHANCE", "0-100%", "50", "How likely each stutter is."),
+            ("HOLD", "5-100%", "25", "How much of EVERY the stutter lasts."),
+            ("RAMP", "-100 to +100%", "0", "Repeats speed up or slow down as they go."),
+            ("PITCH", "-24 to +24 st", "0", "Repeats bend up or down in pitch."),
+            ("DECAY", "0-100%", "0", "Repeats fade away."),
+            ("MIX", "0-100%", "100", "Card mix."),
+        ]),
+        ("GATE + PUMP", [
+            ("PATTERN", "STRAIGHT / EIGHTHS / OFFBEAT / SKIP / CHOP 3-3-2 / CHOP RUSH / TRESILLO / ROLL / BROKEN / RANDOM", "CHOP 3-3-2", "The gate's rhythm."),
+            ("STEP", "2/1 to 1/128", "1/16", "Gate step length."),
+            ("PUMP RATE", "2/1 to 1/128", "1/4", "How often the pump ducks."),
+            ("DEPTH", "0-100%", "80", "How far the gate closes."),
+            ("LENGTH", "10-100%", "70", "How much of each step stays open."),
+            ("SMOOTH MS", "1-20 ms", "3", "Gate edge softness."),
+            ("SWING", "0-100%", "0", "Swings the gate."),
+            ("PUMP", "0-100%", "40", "Pump depth."),
+            ("RELEASE", "10-100%", "60", "How long the pump takes to come back."),
+            ("DUCK / GATE", "switch", "DUCK", "DUCK swells back like sidechain compression; GATE snaps back."),
+        ]),
+        ("THROW", [
+            ("TYPE", "DELAY / PING-PONG / REVERB / BOTH", "BOTH", "What the sound is thrown into."),
+            ("TIME", "2/1 to 1/128", "1/8D", "Delay time."),
+            ("SOURCE", "ALL / PRE GATE / REPEATS", "REPEATS", "What gets thrown: everything, the sound before the gate, or only the stutter repeats."),
+            ("SEND", "0-100%", "60", "How much is thrown."),
+            ("FEEDBACK", "0-95%", "45", "Delay repeats."),
+            ("SIZE", "0-100%", "60", "Reverb size."),
+            ("TONE", "-100 to +100%", "0", "Darker or brighter throws."),
+            ("DUCK", "0-100%", "40", "Pushes the throws down while the dry sound plays."),
+            ("LEVEL", "0-100%", "70", "Throw level."),
+        ]),
+        ("MACROS (A-D)", [
+            ("WHEEL", "0-127", "0", "Follows the mod wheel (CC 1); you can also turn it with the mouse or automate it."),
+            ("SMOOTH MS", "0-1000 ms", "60", "Smooths wheel moves."),
+            ("TARGET", "any control", "-", "What the slot moves, grouped by card."),
+            ("SHAPE", "16 shapes", "-", "RISE, FALL, EASE IN, EASE OUT, S-CURVE, EARLY, LATE, 4 STEPS, 3 STEPS, HUMP, SWELL, TRI x2, TRI x4, SAW x4, SQUARE x4, or DRAWN (drag on the slot to draw)."),
+            ("DEPTH", "-100 to +100%", "-", "How far the slot moves its target, up or down."),
+            ("FROM / TO", "KNOB or a rate / a rate", "KNOB / -", "RATE targets only: where the sweep starts and ends."),
+            ("AUTO", "OFF / FORWARD / REVERSE / PING-PONG", "OFF", "Scrubs the shape by itself."),
+            ("RATE", "8/1 to 1/128", "1/1", "AUTO: how long one sweep takes."),
+            ("MIDI", "ON / OFF", "OFF", "Header: notes start the effect and play it while held."),
+            ("OUTPUT DB", "-24 to +12 dB", "0", "Header: final level."),
+        ]),
+    ],
+    tips=["BUILD ROLL with the wheel pushed slowly up over 8 bars is an instant pre-drop riser.",
+          "Set SOURCE to REPEATS so only the stutters get thrown into the delay: the groove stays dry.",
+          "AUTO PUMP sweeps the pump by itself; the wheel just sets how much.",
+          "Turn MIDI on and play short notes on the beat for stutters exactly where you want them."],
+    specs=[("Type", "MIDI-controlled effect (AU aumf), VST3, Standalone"), ("Input", "Audio; MIDI for the mod wheel and notes"), ("Output", "Stereo")],
 ),
 
 ]

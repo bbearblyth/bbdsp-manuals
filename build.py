@@ -162,6 +162,13 @@ MOTIONS = {
 <animate attributeName="height" values="16;16;11;4;0;16" keyTimes="0;{k:.2f};{k+.08:.2f};{k+.2:.2f};{k+.28:.2f};1" dur="9s" repeatCount="indefinite"/></rect>"""
  for r in range (5) for c in range (8) for k in [((c*7 + r*13) % 17) / 17 * .6 + .02])}
 <rect x="24" y="60" width="4" height="124" fill="var(--accent)"><animate attributeName="x" values="24;212" dur="1.5s" repeatCount="indefinite"/></rect>"""),
+"flicker": svg (f"""
+<line x1="30" y1="160" x2="210" y2="160" stroke="{G}" stroke-width="3"/>
+{''.join (f'<rect x="{x}" y="174" width="8" height="8" fill="{G}" transform="rotate(45 {x+4} 178)"/>' for x in range (36, 210, 22))}
+<rect x="-20" y="-20" width="40" height="40" fill="var(--accent)">
+<animateTransform attributeName="transform" type="translate" calcMode="discrete" dur="3.2s" repeatCount="indefinite"
+ values="50 130;72 130;94 130;116 130;116 130;116 130;116 130;116 130;138 130;160 130;182 130;182 130" keyTimes="0;.1;.2;.3;.4;.48;.56;.64;.72;.82;.9;1"/>
+<animate attributeName="height" calcMode="discrete" dur="3.2s" repeatCount="indefinite" values="40;40;40;40;30;20;12;40;40;40;40;40" keyTimes="0;.1;.2;.3;.4;.48;.56;.64;.72;.82;.9;1"/></rect>"""),
 "silk": svg (f"""
 <polygon fill="var(--accent)" points="70,70 100,70 110,26 120,70 170,70 170,140 214,150 170,160 170,170 132,170 124,214 116,170 70,170">
 <animate attributeName="points" dur="4s" repeatCount="indefinite" keyTimes="0;.15;.6;1"
@@ -264,13 +271,14 @@ def build_start():
         ("MIN", "click", "Folds a card down to just its animation."),
         ("PRESET", "click", "Header menu of factory sounds (on plug-ins that have them)."),
         ("OPTIONS / DETAILS", "click", "Opens the set-and-forget settings (BLiP calls it DETAILS)."),
+        ("WINDOW SIZE", "drag", "Drag the grip in the bottom-right corner to size the window from 70% to 150%; click it for a menu of sizes and Fit to screen. Each plug-in remembers its size and never opens bigger than your screen."),
     ]
     tbl = "".join (f'<div class="row"><div class="rn">{title (n)}</div><div class="rv">{lcd (v.upper())}</div><div class="rd">{html.escape (d)}</div></div>' for n, v, d in rows)
     places = [
         ("AUDIO FX", "Insert in an Audio FX slot on any audio or instrument track.", "QUiVER, REVERiE, iONiSE, RiPPLE, iNHALE, iNTERLUDE, TWiRL, HiRAETH, iNFO, RELiC, SiLK, WiLT, MiRAGE, CiNDER"),
         ("INSTRUMENT", "Load as the track's software instrument.", "BOREALiS"),
         ("MIDI FX", "Insert in the MIDI FX slot above the instrument. Its CC output reaches the instrument on the same track only.", "PiPELiNE"),
-        ("MIDI-CONTROLLED FX", "In Logic, load in a Software Instrument track's INSTRUMENT slot under AU MIDI-controlled Effects, then pick the audio source in the plug-in header's Side Chain menu.", "PRiSM, SYLLABLE, BLiP (on an audio track; pick a MIDI track in Side Chain to play its pads)"),
+        ("MIDI-CONTROLLED FX", "In Logic, load in a Software Instrument track's INSTRUMENT slot under AU MIDI-controlled Effects, then pick the audio source in the plug-in header's Side Chain menu.", "PRiSM, SYLLABLE, BLiP and FLiCKER (both on audio tracks: pick a MIDI track in Side Chain for BLiP's pads or FLiCKER's mod wheel)"),
     ]
     pl = "".join (f'<div class="place"><h3>{title (k)}</h3><p>{html.escape (t)}</p><p class="who">{labelise (html.escape (w))}</p></div>' for k, t, w in places)
     body = f"""
@@ -301,7 +309,10 @@ def build_start():
 </div>
 
 <h2 class="sec">{mark()}<span>TEMPO AND TIMING</span></h2>
-<div class="card"><p>Anything rhythmic (sync rates, bar-length loops, sequencers) locks to the host's tempo <i>and</i> its position in the bar, so it lands in the same place every time you press play. Plug-ins that need to look ahead (iNTERLUDE, HiRAETH, SiLK, MiRAGE) report their latency so your DAW lines everything up. iNHALE is the one exception: it delays by whole bars, and tells you how far to move your region.</p></div>
+<div class="card"><p>Anything rhythmic (sync rates, bar-length loops, sequencers) locks to the host's tempo <i>and</i> its position in the bar, so it lands in the same place every time you press play. Plug-ins that need to look ahead (iNTERLUDE, HiRAETH, SiLK, WiLT, MiRAGE) report their latency so your DAW lines everything up. iNHALE is the one exception: it delays by whole bars, and tells you how far to move your region.</p></div>
+
+<h2 class="sec">{mark()}<span>SAFE OUTPUT</span></h2>
+<div class="card"><p>Every audio plug-in ends with the same safety stage. A broken sample (a NaN or infinity from another plug-in) is turned into silence on the way in and on the way out, so one bad sample can never silence the plug-in or reach your speakers. A peak limiter holds the output just under 0 dBFS (-0.2 dB); below that it does nothing at all. iNFO only listens, so it guards without limiting.</p></div>
 </section>"""
     page ("getting-started.html", "Getting Started · BB DSP Manuals", body, "start", st,
           "How to install BB DSP plug-ins and use their shared controls.")
