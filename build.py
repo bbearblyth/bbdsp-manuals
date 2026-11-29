@@ -141,14 +141,6 @@ MOTIONS = {
 <rect x="90" y="90" width="60" height="60" fill="var(--accent)" transform="rotate(45 120 120)">
 <animate attributeName="opacity" values=".2;1;1;.2" keyTimes="0;.4;.7;1" dur="5s" repeatCount="indefinite"/></rect>
 {''.join (f'<rect x="{117 + 70*dx}" y="{117 + 70*dy}" width="6" height="6" fill="var(--accent)"><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.6;.8;1" dur="5s" repeatCount="indefinite"/></rect>' for dx, dy in ((1,0),(-1,0),(0,1),(0,-1),(.7,.7),(-.7,.7),(.7,-.7),(-.7,-.7)))}"""),
-"syllable": svg (f"""
-<line x1="20" y1="190" x2="220" y2="190" stroke="{G}" stroke-width="3"/>
-{''.join (f'<circle cx="{x}" cy="172" r="{r}" fill="{C}"/>' for x, r in ((34,5),(62,10),(92,7),(120,12),(150,6),(178,10),(206,8)))}
-{''.join (f"""<circle cx="{x}" cy="172" r="{r}" fill="var(--accent)" opacity="0">
-<animate attributeName="cy" values="172;{y};{y};172" keyTimes="0;.15;.7;1" dur="4.8s" begin="{b}s" repeatCount="indefinite"/>
-<animate attributeName="r" values="{r};{r*2.6};{r*2.6};{r}" keyTimes="0;.15;.7;1" dur="4.8s" begin="{b}s" repeatCount="indefinite"/>
-<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.75;1" dur="4.8s" begin="{b}s" repeatCount="indefinite"/></circle>"""
- for x, r, y, b in ((62,10,96,0),(120,12,70,1.6),(178,10,110,3.2)))}"""),
 "info": svg (f"""
 {''.join (f'<rect x="117" y="22" width="6" height="14" fill="{G}" transform="rotate({i*30} 120 120)"/>' for i in range (12))}
 <g style="transform-origin:120px 120px"><animateTransform attributeName="transform" type="rotate" values="-4 120 120;4 120 120;-4 120 120" dur="6s" repeatCount="indefinite"/>
@@ -271,14 +263,26 @@ def build_start():
         ("MIN", "click", "Folds a card down to just its animation."),
         ("PRESET", "click", "Header menu of factory sounds (on plug-ins that have them)."),
         ("OPTIONS / DETAILS", "click", "Opens the set-and-forget settings (BLiP calls it DETAILS)."),
+        ("SYNC KEY", "click", "On a rate or time knob: switches the knob between a free value and note values locked to the host (down to 1/128). Switching back returns to the value you left."),
         ("WINDOW SIZE", "drag", "Drag the grip in the bottom-right corner to size the window from 70% to 150%; click it for a menu of sizes and Fit to screen. Each plug-in remembers its size and never opens bigger than your screen."),
     ]
     tbl = "".join (f'<div class="row"><div class="rn">{title (n)}</div><div class="rv">{lcd (v.upper())}</div><div class="rd">{html.escape (d)}</div></div>' for n, v, d in rows)
+    modrows = [
+        ("MOD", "click", "The header button: opens the MOD section along the bottom of the plug-in."),
+        ("MACRO 1-4", "knob", "Four plain knobs (automatable). Each can move any number of other knobs. LFO, ENV and EUCLID can move a macro too; a macro can't move a macro."),
+        ("LFO", "source", "SINE, TRIANGLE, SAW, SQUARE or RANDOM. RATE in Hz, or with its SYNC key on, 4 bars to 1/128. EVOLVE: every cycle a fresh variation of the shape (half to full depth, leaning earlier or later), always made from the shape itself so it never wanders off."),
+        ("ENV", "source", "A shape you draw by dragging across it, played over a LENGTH of 1/128 to 4 bars. TRIGGER: AUTO (loops by itself, locked to the beat), INPUT (each new note in the sound; on instruments, each new note played) or EUCLID (each hit)."),
+        ("EUCLID", "source", "A rhythm of HITS spread evenly over STEPS, turned by ROTATE, at 1/4 to 1/128. Shown as a circle: hits joined into a shape, a hand on the step now."),
+        ("DRAG", "drag", "Drag a source's name onto any knob to make it move that knob. It starts at a quarter of the knob's travel."),
+        ("LIST", "click", "Click a source to see its settings and every knob it moves: drag an amount bar left or right (double-click for zero), or X to remove it."),
+        ("RINGS", "-", "Inside each dial: the range each source moves it (the source you're looking at in the plug-in's colour) and a small diamond where the knob really is right now."),
+    ]
+    modtbl = "".join (f'<div class="row"><div class="rn">{title (n)}</div><div class="rv">{lcd (v.upper()) if v != "-" else ""}</div><div class="rd">{html.escape (d)}</div></div>' for n, v, d in modrows)
     places = [
         ("AUDIO FX", "Insert in an Audio FX slot on any audio or instrument track.", "QUiVER, REVERiE, iONiSE, RiPPLE, iNHALE, iNTERLUDE, TWiRL, HiRAETH, iNFO, RELiC, SiLK, WiLT, MiRAGE, CiNDER"),
         ("INSTRUMENT", "Load as the track's software instrument.", "BOREALiS"),
         ("MIDI FX", "Insert in the MIDI FX slot above the instrument. Its CC output reaches the instrument on the same track only.", "PiPELiNE"),
-        ("MIDI-CONTROLLED FX", "In Logic, load in a Software Instrument track's INSTRUMENT slot under AU MIDI-controlled Effects, then pick the audio source in the plug-in header's Side Chain menu.", "PRiSM, SYLLABLE, BLiP and FLiCKER (both on audio tracks: pick a MIDI track in Side Chain for BLiP's pads or FLiCKER's mod wheel)"),
+        ("MIDI-CONTROLLED FX", "In Logic, load in a Software Instrument track's INSTRUMENT slot under AU MIDI-controlled Effects, then pick the audio source in the plug-in header's Side Chain menu.", "PRiSM, BLiP and FLiCKER (both on audio tracks: pick a MIDI track in Side Chain for BLiP's pads or FLiCKER's mod wheel)"),
     ]
     pl = "".join (f'<div class="place"><h3>{title (k)}</h3><p>{html.escape (t)}</p><p class="who">{labelise (html.escape (w))}</p></div>' for k, t, w in places)
     body = f"""
@@ -300,6 +304,11 @@ def build_start():
 <h2 class="sec">{mark()}<span>THE CONTROLS</span></h2>
 <div class="card table">{tbl}</div>
 
+<h2 class="sec" id="mod">{mark()}<span>MOD: MOVE ANY KNOB</span></h2>
+<div class="card"><p>Every BB DSP plug-in (apart from iNFO and PiPELiNE) has the same <b>MOD</b> section: four macros, an LFO, a drawn envelope and a euclidean rhythm, each of which can move any knob. The knobs themselves never move, so host automation still works and turning MOD off puts everything back. Assignments and the drawn shape are saved with your session; factory presets start with nothing modulated.</p></div>
+<figure class="main-shot"><div class="shot"><img src="img/mod/mod.webp" alt="The MOD section under CiNDER's three cards, with the LFO shown and the knob it moves listed" loading="lazy"></div><figcaption>The MOD section along the bottom of CiNDER: the seven sources, the LFO's settings and wave, and the knob it moves.</figcaption></figure>
+<div class="card table">{modtbl}</div>
+
 <h2 class="sec">{mark()}<span>READING THE COLOURS</span></h2>
 <div class="card colours">
 <div><span class="sw" style="background:{FRAME}"></span><p><b>Frame grey</b> is structure: tracks, guides, outlines and thresholds.</p></div>
@@ -316,6 +325,8 @@ def build_start():
 </section>"""
     page ("getting-started.html", "Getting Started · BB DSP Manuals", body, "start", st,
           "How to install BB DSP plug-ins and use their shared controls.")
+
+MOD_HOW = f'<div class="how"><h3>{mark (12)}MOD</h3><p>Press <b>MOD</b> in the header for the shared MOD section: drag a macro, the LFO, a drawn ENV or a EUCLID rhythm onto any knob to move it. <a href="getting-started.html#mod">How MOD works</a>.</p></div>'
 
 # --- A plugin's manual -------------------------------------------------------------
 def build_plugin (p, prev, nxt):
@@ -358,7 +369,7 @@ def build_plugin (p, prev, nxt):
 <h2 class="sec" id="quick">{mark()}<span>QUICK START</span></h2>
 <ol class="steps">{quick}</ol>
 <h2 class="sec" id="how">{mark()}<span>HOW IT WORKS</span></h2>
-<div class="hows">{how}</div>
+<div class="hows">{how}{MOD_HOW if p['slug'] not in ("info", "pipeline") else ""}</div>
 <h2 class="sec" id="controls">{mark()}<span>CONTROLS</span></h2>
 <p class="hint">Values in the dark wells are the defaults.</p>
 {''.join (groups)}

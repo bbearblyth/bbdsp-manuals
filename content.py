@@ -201,7 +201,7 @@ dict(
             ("RANGE", "1-48 dB", "12", "How far over the threshold you must go to reach full depth."),
             ("MAX DEPTH", "0-100%", "100", "Deepest the tremolo will ever go."),
             ("SHAPE", "SINE / TRIANGLE / SQUARE", "SINE", "The LFO wave. The square is rounded so it doesn't click."),
-            ("RATE / SYNC", "Hz or note values", "4 Hz", "Free rate, or locked to the host beat."),
+            ("RATE", "0.1-20 Hz, or 1/1 to 1/128", "4 Hz", "The tremolo's speed. Its SYNC key switches the knob to note values locked to the host beat (1/1 to 1/128, triplets included); switch back and it returns to the free rate."),
             ("STEREO", "0-180°", "0", "Phase offset between left and right for a moving stereo image."),
             ("TREMOLO MOVES", "VOLUME / SQUASH / EQ", "VOLUME", "What the LFO wobbles: the level, the compressor, or the EQ."),
         ]),
@@ -256,7 +256,7 @@ dict(
     groups=[
         ("WET", [
             ("MODE", "REVERB / DELAY / SLIP", "REVERB", "Reverb goes from multi-tap echoes to a smeared wash, and at the top of MODIFY into a spring; delay changes time without bending pitch; slip echoes in semitone steps."),
-            ("TIME", "0-100", "50", "Size or delay time."),
+            ("TIME", "0-100, or 1/16 to 4 bars", "50", "Size or delay time. Its SYNC key switches the knob to note values locked to the host tempo (DELAY and SLIP; REVERB ignores sync, so the key dims)."),
             ("MODIFY", "0-100", "38", "Mode-dependent: smear, feedback or pitch step. In REVERB, 0-75 smears echoes into a wash and 75-100 blends the wash into the BB DSP measured spring (TONE picks DARK to BRIGHT, TIME sets its decay)."),
             ("WET MIX", "0-100%", "100", "Level of the wet channel."),
             ("FREEZE", "ON / OFF", "OFF", "Holds the current wet sound."),
@@ -268,7 +268,7 @@ dict(
         ]),
         ("LOOP", [
             ("MODE", "ENV / TAPE / STRETCH", "TAPE", "Env slice-repeats; tape plays at octave speeds; stretch slows time without pitch (noon holds)."),
-            ("LENGTH", "0-100", "100", "Loop length."),
+            ("LENGTH", "0-100, or 1/16 to 4 bars", "100", "Loop length. Its SYNC key switches the knob to note values locked to the host tempo."),
             ("MODIFY", "0-100", "69", "Mode-dependent: slices, speed or stretch."),
             ("LOOP MIX", "0-100%", "100", "Level of the loop."),
             ("CATCH", "-", "-", "Catches a fresh loop over the one playing, crossfaded with no gap; with the loop off it switches it on. With SYNC set and the host playing it takes the bar just ended (if pressed early) or waits for the next line, and blinks while waiting."),
@@ -276,7 +276,6 @@ dict(
             ("REFRESH", "ON / OFF", "ON", "While overdubbing, each pass replaces what was there, so the loop stays a fresh echo of what you play instead of piling up into a wash. Switch off to layer, with FADE setting how much each pass keeps."),
         ]),
         ("OPTIONS", [
-            ("SYNC", "free or note values", "free", "Lock wet and loop times to the host tempo."),
             ("SPREAD / WIDTH", "-", "-", "Stereo spread of each channel and the overall width."),
             ("TRAILS", "ON / OFF", "ON", "Let the wet tail ring out when bypassed."),
             ("TONE / FADE", "0-100%", "100", "Darkens the wet channel (and moves the spring from DARK to BRIGHT); with REFRESH off, FADE sets how much of the old loop each overdub pass keeps (0 erases it)."),
@@ -562,11 +561,11 @@ dict(
     quick=["Insert TWiRL on guitar or keys.", "MIX at 50% for chorus, 100% for vibrato.", "Set SPEED and DEPTH.", "Press HAVOC for the rotary rush."],
     how=[("Pitch from the clock", "DEPTH moves the chip's clock up to an octave either way, so it bends like real tape or a bucket-brigade."),
          ("HAVOC RAMP", "RAMP sets how long it takes to spin up; it coasts down 1.5 times slower, like a rotor."),
-         ("Synced", "SYNC locks the LFO to the host's beat and bar position.")],
+         ("Synced", "SPEED's SYNC key locks the LFO to the host's beat and bar position, at note values from 4 bars to 1/128.")],
     groups=[
         ("MAIN", [
             ("OFFSET", "0-100% (1.5-90 ms)", "35", "Delay time: chorus at the short end, slapback at the long end."),
-            ("SPEED", "0-100% (0.05-10 Hz)", "35", "LFO rate."),
+            ("SPEED", "0-100% (0.05-10 Hz), or 4 bars to 1/128", "35", "LFO rate. Its SYNC key switches the knob to note values locked to the host beat; switch back and it returns to the free speed."),
             ("DEPTH", "0-100%", "50", "How far pitch bends (up to an octave)."),
             ("MIX", "0-100%", "50", "Dry against wet. 100% is pure vibrato."),
             ("WAVE", "TRIANGLE / SQUARE / RANDOM", "TRIANGLE", "LFO shape. Square and random are slewed for bleep-bloops."),
@@ -575,7 +574,6 @@ dict(
         ]),
         ("EXTRAS", [
             ("RAMP", "0-999 ms", "700", "HAVOC spin-up time."),
-            ("SYNC", "free or note values", "free", "Tempo sync."),
             ("FEEDBACK", "0-100%", "0", "Repeats."),
             ("GRIT", "0-100%", "40", "Chip character."),
             ("STEREO", "0-100%", "0", "Left and right out of phase."),
@@ -637,65 +635,6 @@ dict(
     ],
     tips=["BOW alone on clean guitar is an instant volume-pedal swell.", "FADE by PHRASE makes the end of every line sound like an old memory."],
     specs=[("Type", "Audio effect (AU aufx), VST3, Standalone"), ("Latency", "About 22 ms (reported)"), ("Output", "Stereo")],
-),
-# ---------------------------------------------------------------------------
-dict(
-    slug="syllable", name="SYLLABLE", accent="#519E8A", kind="mfx", motion="syllable",
-    tagline="Sing in, then play the words: every key sings a syllable of your voice at that key's pitch.",
-    intro=[
-        "SYLLABLE is a vocal chopper you play from the keyboard. It listens to a voice, cuts it into syllables, "
-        "and each key you press sings one of them at that key's pitch. Hold a chord and the syllable is sung in "
-        "harmony, so one vocal take becomes a chopped hook you can perform.",
-        "The voice comes from one of three places: ROLLING (the last few bars, always moving on), CATCH (the bars "
-        "you keep when you press CATCH) or SAMPLE (an audio file you drop on the window). Pitch moves without "
-        "chipmunking the vowels, and every chop is brought to the same level so no key plays near-silence.",
-    ],
-    images=[("syllable_split_real.webp", "A real vocal cut into 31 syllables. The ringed one is the next to sing."),
-            ("syllable_chord.webp", "A chord: the syllable lifts out once per voice, placed by pitch."),
-            ("syllable_motion.webp", "How a played syllable lifts, squeezes, flips and shatters with the effects.")],
-    quick=[
-        "In Logic, create a Software Instrument track and load SYLLABLE in the INSTRUMENT slot (AU MIDI-controlled Effects).",
-        "In the plug-in window's header bar, choose your vocal track from Logic's Side Chain menu, or drop an audio file on the window and set SOURCE to SAMPLE.",
-        "With ORDER on SPLIT: a key from C1 to B2 picks the word, and keys from C3 up sing it.",
-        "Hold a chord with the right hand and tap left-hand keys to sing word after word in rhythm.",
-    ],
-    how=[
-        ("Finding syllables", "A new syllable starts where the voice rises out of silence, at the dip between syllables, or where the singer steps to a new note. SENS sets how small a dip or step counts. Breaths, room noise and stray 's' sounds are dropped or joined onto their word."),
-        ("Three ways to play", "SPLIT: the left hand chooses the word, the right hand sings it. NEXT: each key press moves on to the next syllable. RANDOM: each press picks one at random."),
-        ("Pitch that keeps the voice", "Syllables are re-pitched grain by grain, so the throat and vowel stay put while the note changes. FORMANT moves them on purpose."),
-        ("Saved with the song", "Caught bars and dropped samples are stored in the session, so they come back when you reopen it."),
-    ],
-    groups=[
-        ("SOURCE", [
-            ("SOURCE", "ROLLING / CATCH / SAMPLE", "ROLLING", "Where the voice comes from."),
-            ("LENGTH", "1 / 2 / 4 / 8 BARS", "2 BARS", "How much of the past ROLLING and CATCH hold (not used by SAMPLE)."),
-            ("CATCH", "-", "-", "Keeps the last LENGTH bars and plays from them."),
-            ("LOAD / CLEAR", "-", "-", "Pick an audio file (up to 30 s), or clear what is loaded. You can also drop a file on the window."),
-            ("SENS", "0-100%", "50", "How readily a new syllable is cut."),
-        ]),
-        ("PLAYING", [
-            ("ORDER", "NEXT / RANDOM / SPLIT", "SPLIT", "Which syllable each key sings."),
-            ("PLAY", "SHOT / GATE / HOLD", "GATE", "SHOT plays the whole syllable; GATE stops on release; HOLD freezes on the last strong vowel and plays the ending when you let go."),
-            ("TUNE", "HARD / NATURAL / RAW", "HARD", "HARD snaps to the key exactly; NATURAL keeps the singer's bends; RAW plays it as sung, moved by the key from middle C."),
-            ("ATTACK MS", "1-500 ms", "5", "Fade-in of each note."),
-            ("RELEASE MS", "5-2000 ms", "120", "Fade-out after release."),
-        ]),
-        ("COLOUR", [
-            ("FORMANT", "-12 to +12 st", "0", "Moves the vowel colour without moving the pitch: down for giant, up for tiny."),
-            ("STUTTER", "0-8", "0", "Re-strikes each syllable on a 1/32 grid."),
-            ("REVERSE", "0-100%", "0", "Chance each syllable plays backwards."),
-            ("CRUSH", "0-100%", "0", "Bit and sample-rate crush."),
-            ("SPREAD", "0-100%", "60", "How wide chord voices are spread in stereo."),
-            ("DRIFT CT", "0-50 cents", "8", "Small random detune per voice, for a looser choir."),
-            ("DRY", "0-100%", "0", "Lets the original voice through."),
-            ("OUTPUT DB", "-24 to +12 dB", "0", "Final level."),
-        ]),
-    ],
-    tips=["CATCH a sung line, then use SPLIT to rewrite its words into a new rhythm.",
-          "PLAY HOLD with TUNE NATURAL and a wide chord makes a sustained vocal pad.",
-          "SHOT with STUTTER 4 and REVERSE 30% is an instant glitchy vocal hook.",
-          "Up to 8 voices sound at once; the sustain pedal works."],
-    specs=[("Type", "MIDI-controlled effect (AU aumf), VST3, Standalone"), ("Input", "Side chain or the track's own audio; MIDI notes"), ("Voices", "8"), ("Output", "Stereo")],
 ),
 # ---------------------------------------------------------------------------
 dict(
@@ -1042,24 +981,23 @@ dict(
     intro=[
         "FLiCKER puts the classic stutter-house moves side by side. STUTTER repeats a slice of the beat, GATE + "
         "PUMP chops and ducks the sound in rhythm, and THROW sends bits of it into a delay or reverb that rings out.",
-        "The MACROS card ties them to your mod wheel. Each of its four slots picks a control and a shape, and moving "
-        "the wheel scrubs along that shape: one push can raise the stutter chance, speed up the repeats, tighten the "
-        "gate and open the throw all at once. The knobs themselves never move, so letting go of the wheel puts "
-        "everything back.",
+        "The MOD section ties them to your mod wheel: the wheel plays MACRO 1, and MACRO 1 can move any number of "
+        "knobs at once. One push can raise the stutter chance, speed up the repeats, tighten the gate and open the "
+        "throw. The knobs themselves never move, so letting go of the wheel puts everything back. The LFO, a drawn "
+        "ENV and a EUCLID rhythm can move knobs too, hands-free.",
     ],
-    images=[("flicker_editor.webp", "STUTTER, GATE + PUMP and THROW on top, the four MACROS slots below, each showing its shape and where the wheel is."),
-            ("flicker_drawn.webp", "A DRAWN shape: drag on a slot to draw your own curve."),
+    images=[("flicker_mod.webp", "STUTTER, GATE + PUMP and THROW on top, the MOD section below: MACRO 1 (the mod wheel) and every knob it moves."),
             ("flicker_minimised.webp", "Every card minimised.")],
     quick=[
         "In Logic, insert FLiCKER on an audio track (AU MIDI-controlled Effects), and pick the MIDI track with your keyboard in the plug-in header's Side Chain menu so it gets the mod wheel.",
         "Pick a preset such as VOCAL CHOP, BUILD ROLL or PUMP HOUSE.",
-        "Push the mod wheel up and down. Watch each macro slot's marker move along its shape.",
+        "Push the mod wheel up and down. The rings inside the knobs show each one moving; MACRO 1 in the MOD section lists them all.",
         "Turn the MIDI switch on if you want notes to start the effect and play it only while held.",
     ],
     how=[
-        ("Locked to the beat", "Stutters, gates, pumps, throws and AUTO sweeps all follow the host's tempo and bar position, with 22 rates from 2 bars to 1/128 (dotted and triplet included)."),
-        ("Macros add, never move", "A macro adds its shape on top of the knob's own value. RATE targets use FROM and TO instead: the wheel sweeps from FROM (the knob, or a set rate) to TO in musical steps."),
-        ("AUTO", "A slot can scrub its shape by itself at its own RATE: FORWARD, REVERSE or PING-PONG. The wheel then sets how far it reaches."),
+        ("Locked to the beat", "Stutters, gates, pumps, throws and the MOD sources all follow the host's tempo and bar position, with 22 rates from 2 bars to 1/128 (dotted and triplet included)."),
+        ("The mod wheel is MACRO 1", "The wheel (CC 1) takes MACRO 1 over at once and the MACRO 1 knob follows it, so the host can record it. Drag MACRO 1 (or any MOD source) onto a knob to choose what the wheel moves, and set how far in its list."),
+        ("Rates keep their kind", "STUTTER RATE, STEP, PUMP RATE and TIME are knobs that step through the rates. Moved by MOD, a dotted rate stays dotted and a triplet stays a triplet."),
         ("MIDI mode", "With MIDI on, each note restarts everything from its downbeat and the effect plays only while the note is held. In between you hear the dry sound, and throw tails ring on."),
     ],
     groups=[
@@ -1097,22 +1035,15 @@ dict(
             ("DUCK", "0-100%", "40", "Pushes the throws down while the dry sound plays."),
             ("LEVEL", "0-100%", "70", "Throw level."),
         ]),
-        ("MACROS (A-D)", [
-            ("WHEEL", "0-127", "0", "Follows the mod wheel (CC 1); you can also turn it with the mouse or automate it."),
-            ("SMOOTH MS", "0-1000 ms", "60", "Smooths wheel moves."),
-            ("TARGET", "any control", "-", "What the slot moves, grouped by card."),
-            ("SHAPE", "16 shapes", "-", "RISE, FALL, EASE IN, EASE OUT, S-CURVE, EARLY, LATE, 4 STEPS, 3 STEPS, HUMP, SWELL, TRI x2, TRI x4, SAW x4, SQUARE x4, or DRAWN (drag on the slot to draw)."),
-            ("DEPTH", "-100 to +100%", "-", "How far the slot moves its target, up or down."),
-            ("FROM / TO", "KNOB or a rate / a rate", "KNOB / -", "RATE targets only: where the sweep starts and ends."),
-            ("AUTO", "OFF / FORWARD / REVERSE / PING-PONG", "OFF", "Scrubs the shape by itself."),
-            ("RATE", "8/1 to 1/128", "1/1", "AUTO: how long one sweep takes."),
-            ("MIDI", "ON / OFF", "OFF", "Header: notes start the effect and play it while held."),
-            ("OUTPUT DB", "-24 to +12 dB", "0", "Header: final level."),
+        ("HEADER", [
+            ("MIDI", "ON / OFF", "OFF", "Notes start the effect and play it while held."),
+            ("MOD", "ON / OFF", "ON", "Shows the MOD section along the bottom; see Getting Started for how MOD works. MACRO 1 is the mod wheel."),
+            ("OUTPUT DB", "-24 to +12 dB", "0", "Final level."),
         ]),
     ],
     tips=["BUILD ROLL with the wheel pushed slowly up over 8 bars is an instant pre-drop riser.",
           "Set SOURCE to REPEATS so only the stutters get thrown into the delay: the groove stays dry.",
-          "AUTO PUMP sweeps the pump by itself; the wheel just sets how much.",
+          "AUTO PUMP builds the pump by itself with ENV over 4 bars and swells the throws with the LFO; the wheel deepens the gate.",
           "Turn MIDI on and play short notes on the beat for stutters exactly where you want them."],
     specs=[("Type", "MIDI-controlled effect (AU aumf), VST3, Standalone"), ("Input", "Audio; MIDI for the mod wheel and notes"), ("Output", "Stereo")],
 ),
