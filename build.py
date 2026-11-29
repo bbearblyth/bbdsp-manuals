@@ -305,7 +305,7 @@ def build_start():
 <div class="card table">{tbl}</div>
 
 <h2 class="sec" id="mod">{mark()}<span>MOD: MOVE ANY KNOB</span></h2>
-<div class="card"><p>Every BB DSP plug-in (apart from iNFO and PiPELiNE) has the same <b>MOD</b> section: four macros, an LFO, a drawn envelope and a euclidean rhythm, each of which can move any knob. The knobs themselves never move, so host automation still works and turning MOD off puts everything back. Assignments and the drawn shape are saved with your session; factory presets start with nothing modulated.</p></div>
+<div class="card"><p>Every BB DSP plug-in (apart from iNFO and PiPELiNE) has the same <b>MOD</b> section: four macros, an LFO, a drawn envelope and a euclidean rhythm, each of which can move any knob. The knobs themselves never move, so host automation still works, and taking a knob off a source's list puts it straight back. The MOD button only shows or hides the section: whatever is set up keeps running. Assignments and the drawn shape are saved with your session; factory presets start with nothing modulated.</p></div>
 <figure class="main-shot"><div class="shot"><img src="img/mod/mod.webp" alt="The MOD section under CiNDER's three cards, with the LFO shown and the knob it moves listed" loading="lazy"></div><figcaption>The MOD section along the bottom of CiNDER: the seven sources, the LFO's settings and wave, and the knob it moves.</figcaption></figure>
 <div class="card table">{modtbl}</div>
 
