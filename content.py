@@ -14,7 +14,8 @@ PLUGINS = [
 # ---------------------------------------------------------------------------
 dict(
     slug="pipeline", name="PiPELiNE", accent="#F6AE28", kind="midi", motion="pipe",
-    tagline="A modular MIDI chain. Stack cards, and every note flows through them in order.",
+    what="MIDI EFFECTS CHAIN",
+    tagline="Arpeggiator, strummer, harmoniser, chord trigger, melody generators and CC LFOs as cards you chain in any order.",
     intro=[
         "PiPELiNE is a chain of MIDI tools. Each tool is a card: an arpeggiator, a strummer, a harmoniser, "
         "an LFO that draws CC curves, a melody generator, and more. Notes enter at the top-left card, pass "
@@ -22,7 +23,8 @@ dict(
         "Because the order matters, the same cards can do very different jobs. A harmoniser before an "
         "arpeggiator arpeggiates the harmony; after it, every arpeggiated note gets its own harmony.",
     ],
-    images=[("pipeline_cards.webp", "Every card open at once. Each card's colour marks what it is doing right now.")],
+    images=[("pipeline_pads_complexity.webp", "PADS FROM and PRESET along the top; the Melodifier with COMPLEXITY thinning its phrase (thinned notes are outlines), and a Note Repeater held off by its pad."),
+            ("pipeline_cards.webp", "Every card open at once. Each card's colour marks what it is doing right now.")],
     quick=[
         "Put PiPELiNE in the MIDI FX slot of a software instrument track.",
         "Add cards and turn each one ON. Cards that are off pass notes straight through.",
@@ -74,7 +76,8 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="prism", name="PRiSM", accent="#3D86D9", kind="mfx", motion="prism", dark=True,
-    tagline="Sing in. Play chords. Every held note re-sings your voice, hard-tuned and spread wide.",
+    what="VOCAL HARMONISER",
+    tagline="Sing in and play chords: every held key re-sings your voice at that pitch, from hard robotic tuning to natural correction.",
     intro=[
         "PRiSM is a vocal harmoniser driven by MIDI. Your voice comes in on the side chain; the chords you play "
         "decide the notes. Each held key becomes a new copy of your voice, tuned exactly to that pitch and placed "
@@ -83,7 +86,8 @@ dict(
         "sound. GRAIN keeps more of the original recording's texture.",
     ],
     images=[("prism_expanded.webp", "The full panel. Each voice is a curtain of light in the prism below."),
-            ("prism_light.webp", "A chord in flight: one colour per voice.")],
+            ("prism_light.webp", "A chord in flight: one colour per voice."),
+            ("prism_mod.webp", "MOD open along the bottom: the seven sources, the LFO's settings, and the knobs it moves.")],
     quick=[
         "In Logic, create a Software Instrument track and load PRiSM in the INSTRUMENT slot (AU MIDI-controlled Effects).",
         "In the plug-in window's header bar, choose your vocal track from Logic's Side Chain menu.",
@@ -94,6 +98,7 @@ dict(
         ("Presets", "12 factory settings in the PRESET menu in the header."),
         ("Voice from the side chain", "PRiSM listens to the side-chain input, not the track it sits on. The track itself only supplies the MIDI."),
         ("Pure tuning", "TUNING JUST tunes the chord voices to pure intervals against each other, so they ring together without beating."),
+        ("Correction that knows when to let go", "With everything at 0 the lead snaps hard to each note. RETUNE, HUMANIZE, FLEX and PRESERVE each relax it in a different way, like a studio pitch corrector: slower, looser on long notes, free between notes, and keeping your vibrato. The chord voices follow the lead's natural movement around their own notes."),
         ("No dropouts", "The CRYSTAL voices follow the loudness of your voice rather than a pitch tracker, so breathy or quiet singing does not drop out."),
     ],
     groups=[
@@ -103,13 +108,16 @@ dict(
             ("TONE", "CRYSTAL / GRAIN", "CRYSTAL", "How the voices are made: rebuilt from harmonics, or re-pitched from the recording."),
             ("TUNING", "JUST / EQUAL", "JUST", "Pure intervals between the voices, or standard equal temperament."),
             ("HOLD", "ON / OFF", "OFF", "Keeps the last chord sounding after you let go of the keys."),
+            ("PRESERVE", "ON / OFF", "OFF", "Vibrato preserve: each note is judged from the centre of your vibrato and corrected there, so your own vibrato is kept."),
         ]),
         ("KNOBS", [
-            ("RETUNE", "0-200 ms", "0", "How fast each voice snaps to its note. 0 is the hard, robotic snap."),
-            ("HUMAN", "0-100%", "0", "Lets a little of your natural pitch movement back in."),
+            ("RETUNE", "0-200 ms", "0", "How fast the pitch is pulled to its note: the error halves every RETUNE ms. 0 is the hard, robotic snap; each new phrase starts uncorrected."),
+            ("HUMANIZE", "0-100%", "0", "Slows the correction on held notes only (up to 4x), so long notes keep their natural life while quick notes stay tight."),
+            ("FLEX", "0-100%", "0", "Flex tune, for the lead: notes sung close to the target are corrected fully, but moves between notes (scoops, slides) are left alone. At 0 everything is corrected."),
             ("FORMANT", "-12 to +12 st", "0", "Shifts the vowel character without changing pitch."),
             ("GLIDE", "0-500 ms", "40", "Slides voices between notes when the chord changes."),
             ("DETUNE", "0-50 ct", "0", "Spreads the voices slightly out of tune for width."),
+            ("VIBRATO", "-12 to +12", "0", "Deepens (+) or cuts (-) your own vibrato. +12 is just over twice as deep; cutting hands it back to normal correction."),
             ("SPREAD", "0-100%", "70", "How wide the voices are placed in stereo. The lowest voice stays centred."),
             ("LEAD VOL", "0-100%", "80", "Level of the lead voice."),
             ("CHORD VOL", "0-100%", "80", "Level of the chord voices."),
@@ -118,6 +126,7 @@ dict(
     tips=[
         "Sing simple, sustained vowels: the clearer the vowel, the more crystalline the result.",
         "Close voicings with a JUST tuning sound the most like a glass choir.",
+        "For a natural lead instead of the robot sound, try RETUNE 40, HUMANIZE 50, FLEX 30 and PRESERVE on (or the NATURAL CHOIR preset).",
         "For a dry stem of just the harmonies, set LEAD to OFF.",
     ],
     specs=[("Type", "AU MIDI-controlled effect (aumf), VST3, Standalone"), ("Input", "Side-chain audio + MIDI"), ("Output", "Stereo")],
@@ -125,7 +134,8 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="borealis", name="BOREALiS", accent="#7B5FB0", kind="inst", motion="borealis", spectrum=True,
-    tagline="An additive synth you can see. Every frequency is a coloured light; draw drones with a click.",
+    what="ADDITIVE SYNTH",
+    tagline="Build sounds from harmonics you can see as coloured light. Click to draw drones, or drop in audio to turn it into one.",
     intro=[
         "BOREALiS builds sound from harmonics, and shows each one as a frosted light at a fixed place across the "
         "window: low notes on the left, high on the right, coloured red to violet like the spectrum. A light only "
@@ -134,7 +144,8 @@ dict(
         "Drop an audio file on the window and BOREALiS finds its strongest pitches and adds them to the drone.",
     ],
     images=[("borealis_playing.webp", "A chord playing: each harmonic is a light at its own pitch."),
-            ("borealis_from_vocal.webp", "A drone built from a dropped vocal recording.")],
+            ("borealis_from_vocal.webp", "A drone built from a dropped vocal recording."),
+            ("borealis_mod.webp", "MOD open along the bottom: the seven sources, the LFO's settings, and the knobs it moves.")],
     quick=[
         "Load BOREALiS as a software instrument.",
         "Play a note and turn HARMONICS up to add more lights above it.",
@@ -172,7 +183,8 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="quiver", name="QUiVER", accent="#01AF55", kind="fx", motion="quiver",
-    tagline="A tremolo that only wakes up when you play hard, with a full dynamics stage on the same threshold.",
+    what="DYNAMIC TREMOLO",
+    tagline="A tremolo that only kicks in when you play hard, with squash, lift and gating working from the same threshold.",
     intro=[
         "QUiVER's tremolo follows your playing. Below the THRESHOLD the sound is untouched. Above it the wobble "
         "grows, and reaches MAX DEPTH once you are RANGE dB over. A soft KNEE eases it in, just like a "
@@ -182,7 +194,8 @@ dict(
     ],
     images=[("quiver_dyn_squash_trem.webp", "The main page. The jelly above the threshold line wobbles with the tremolo."),
             ("quiver_wobble.webp", "The jelly through one wobble: deeper the further over the line you play."),
-            ("quiver_options.webp", "OPTIONS: the set-and-forget settings.")],
+            ("quiver_options.webp", "OPTIONS: the set-and-forget settings."),
+            ("quiver_mod.webp", "MOD open along the bottom: the seven sources, the LFO's settings, and the knobs it moves.")],
     quick=[
         "Insert QUiVER on a guitar, keys or vocal track.",
         "Play, and lower THRESHOLD until your loudest notes start to wobble.",
@@ -229,7 +242,8 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="reverie", name="REVERiE", accent="#F28583", kind="fx", motion="reverie",
-    tagline="A wet channel and an always-listening micro-looper, both running on one shared clock.",
+    what="REVERB, DELAY + LOOPER",
+    tagline="A reverb, delay or pitch-stepped echo beside a looper that's always recording, on one clock you can slow down for lo-fi.",
     intro=[
         "REVERiE has three cards. WET is a reverb, a delay, or SLIP (a pitch-stepped echo). LOOP is a tiny "
         "looper that is always recording, so pressing ON catches what you just played. CLOCK sits between "
@@ -240,7 +254,8 @@ dict(
     images=[("reverie_reverb_listening.webp", "WET, CLOCK and LOOP side by side."),
             ("reverie_options.webp", "OPTIONS: sync, spread, trails, tone and more."),
             ("reverie_reverb_spring.webp", "REVERB with MODIFY at the top: the spring."),
-            ("reverie_motion.webp", "How each card's shape moves as it plays.")],
+            ("reverie_motion.webp", "How each card's shape moves as it plays."),
+            ("reverie_mod.webp", "MOD open along the bottom: the seven sources, the LFO's settings, and the knobs it moves.")],
     quick=[
         "Insert REVERiE on any track and play.",
         "Pick a WET mode and set its TIME and MODIFY.",
@@ -290,7 +305,8 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="blip", name="BLiP", accent="#7B89B7", kind="mfx", motion="blip",
-    tagline="A generative looper: it listens all the time and plays back a collage of what you just played.",
+    what="GENERATIVE LOOPER",
+    tagline="Always listening: up to four lanes play back stuttered, reversed and pitched fragments of what you just played, in time.",
     intro=[
         "BLiP never asks you to press record. It listens all the time, and up to four lanes keep pulling short "
         "fragments out of that memory and playing them back on the beat: some reversed, some pitched, some "
@@ -307,7 +323,8 @@ dict(
             ("blip_autocatch.webp", "AUTO-CATCH: the outer ring is the caught phrase, with each lane's place in it lit."),
             ("blip_learn.webp", "Right-click any control to learn a MIDI CC; learned controls show a small diamond."),
             ("blip_minimized.webp", "Every card minimised to its ring."),
-            ("blip_motion.webp", "The memory dashes turning in waves.")],
+            ("blip_motion.webp", "The memory dashes turning in waves."),
+            ("blip_mod.webp", "MOD open along the bottom: the seven sources, the LFO's settings, and the knobs it moves.")],
     quick=[
         "In Logic, insert BLiP on an audio track (AU MIDI-controlled Effects). To play its pads, pick a MIDI track in the plug-in header's Side Chain menu.",
         "Play. After a moment the lanes start answering with fragments of what you played.",
@@ -385,7 +402,8 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="ionise", name="iONiSE", accent="#476A6F", kind="fx", motion="ionise",
-    tagline="Distortion from a gas tube: your signal strikes a plasma arc that is either lit or dark.",
+    what="GAS-TUBE FUZZ",
+    tagline="A gated, buzzing fuzz from a modelled plasma tube that only lights up when your signal is loud enough.",
     intro=[
         "iONiSE models a gas discharge tube. The tube stays dark until your signal crosses its strike voltage, "
         "then it lights up and holds a constant level until the signal falls back below the hold point. The "
@@ -393,7 +411,8 @@ dict(
         "Every edge is placed to a fraction of a sample, so the fuzz stays free of digital fizz.",
     ],
     images=[("ionise_burning.webp", "The tube lit by a loud note."), ("ionise_options.webp", "OPTIONS: tube behaviour."),
-            ("ionise_sputter.webp", "SPUTTER randomising each strike.")],
+            ("ionise_sputter.webp", "SPUTTER randomising each strike."),
+            ("ionise_mod.webp", "MOD open along the bottom: the seven sources, the LFO's settings, and the knobs it moves.")],
     quick=["Insert iONiSE on drums, bass or guitar.", "Raise GAIN until the tube lights on every hit.", "Lower VOLTAGE to turn the tube into a gate that passes your signal's shape.", "Use BLEND to mix the dry signal back."],
     how=[
         ("Strike and hold", "The tube only lights above the strike level and only goes dark below the hold level, so it buzzes and gates naturally."),
@@ -432,14 +451,16 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="ripple", name="RiPPLE", accent="#519E8A", kind="fx", motion="ripple",
-    tagline="Random, liquid pitch movement and a low-pass gate, like playing through moving water.",
+    what="WATERY VIBRATO + FILTER",
+    tagline="Random, liquid pitch movement that never repeats, and a low-pass gate that closes as notes fade.",
     intro=[
         "RiPPLE moves a short delay line with random steps at random times, smoothed so they flow. The result "
         "is a seasick, watery vibrato that never repeats. After it, a low-pass gate opens with your playing and "
         "closes as notes fade, so tails go dark and soft.",
     ],
     images=[("ripple_default.webp", "A box floating on the water: it bobs with the pitch movement."),
-            ("ripple_motion.webp", "The water over time."), ("ripple_wide_deep.webp", "Deep and wide.")],
+            ("ripple_motion.webp", "The water over time."), ("ripple_wide_deep.webp", "Deep and wide."),
+            ("ripple_mod.webp", "MOD open along the bottom: the seven sources, the LFO's settings, and the knobs it moves.")],
     quick=["Insert RiPPLE on guitar, keys or vocals.", "Set RATE for how often the pitch wanders and DAMP for how smoothly.", "DEPTH sets how far it bends.", "LPG sets how much the filter opens and closes with your playing."],
     how=[("Random, not an LFO", "There is no repeating wave. Each move goes to a new random place."), ("Low-pass gate", "Loud playing opens the filter; FLOOR sets how far it closes; RELEASE how fast.")],
     groups=[
@@ -465,7 +486,8 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="inhale", name="iNHALE", accent="#7EB09B", kind="fx", motion="inhale",
-    tagline="A true reverse reverb: the swell breathes in and lands exactly on the note.",
+    what="REVERSE REVERB",
+    tagline="Live reverse reverb: every sound gets a swell that rises into it and lands right on the note.",
     intro=[
         "Classic reverse reverb means bouncing, flipping, reverbing and flipping again. iNHALE does it live. "
         "Every sound gets a reversed tail that swells up into it, so the reverb rises and finishes on the hit.",
@@ -474,7 +496,8 @@ dict(
         "perfectly.",
     ],
     images=[("inhale_default.webp", "The swell grows from a circle into a square while it breathes in."),
-            ("inhale_motion.webp", "One breath, frame by frame."), ("inhale_ducked.webp", "Ducked under the dry signal."), ("inhale_spring.webp", "TAIL set to SPRING.")],
+            ("inhale_motion.webp", "One breath, frame by frame."), ("inhale_ducked.webp", "Ducked under the dry signal."), ("inhale_spring.webp", "TAIL set to SPRING."),
+            ("inhale_mod.webp", "MOD open along the bottom: the seven sources, the LFO's settings, and the knobs it moves.")],
     quick=["Insert iNHALE and set LENGTH for how long the swell is.", "Read MOVE EARLIER (in bars).", "Move the audio region that many bars earlier.", "Play from the top. The swell lands on each note."],
     how=[
         ("Zero reported latency", "iNHALE reports no latency and instead delays by whole bars, which keeps everything musical and simple to fix."),
@@ -505,7 +528,8 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="interlude", name="iNTERLUDE", accent="#F26419", kind="fx", motion="interlude",
-    tagline="Reverb you only hear between phrases. It rises as you stop, and steps aside when you start.",
+    what="GAP REVERB",
+    tagline="Reverb that stays out of the way while you play and blooms in the gaps between phrases.",
     intro=[
         "iNTERLUDE ducks its own reverb under your playing, but looks half a second ahead. That means it can "
         "start rising before a phrase ends instead of popping on after, and fall away just before the next "
@@ -513,7 +537,8 @@ dict(
     ],
     images=[("interlude_default.webp", "Main page: when to rise, when to fall."),
             ("interlude_reverb_page.webp", "The REVERB page."), ("interlude_spring_dark_main.webp", "SPACE on SPRING: the BRIGHT / DARK switch appears."),
-            ("interlude_motion.webp", "The reverb shape across a phrase.")],
+            ("interlude_motion.webp", "The reverb shape across a phrase."),
+            ("interlude_mod.webp", "MOD open along the bottom: the seven sources, the LFO's settings, and the knobs it moves.")],
     quick=["Insert iNTERLUDE on a vocal or lead.", "Set THRESHOLD so phrases count as playing and gaps as quiet.", "GAP sets how long a silence must be to count.", "RISE sets how early the reverb starts coming up."],
     how=[
         ("500 ms lookahead", "iNTERLUDE reports a fixed 500 ms latency, which your host compensates. RISE and GAP share that window."),
@@ -548,7 +573,8 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="twirl", name="TWiRL", accent="#A4243B", kind="fx", motion="twirl",
-    tagline="Lo-fi chorus, vibrato and a faux rotary: one wobbly delay chip, four knobs and a HAVOC switch.",
+    what="LO-FI CHORUS + VIBRATO",
+    tagline="Chorus, vibrato and a fake rotary speaker from one wobbly delay chip, with a HAVOC switch.",
     intro=[
         "TWiRL is a tiny digital delay line that bends pitch as its clock speeds up and slows down. Short "
         "OFFSET gives chorus and vibrato, long OFFSET gives warped slapback. Stomp HAVOC and the speed leaps to "
@@ -557,7 +583,8 @@ dict(
         "and a little hiss.",
     ],
     images=[("twirl_default.webp", "The shape tumbles with the LFO; its distance from the dry square is the delay."),
-            ("twirl_motion.webp", "One LFO cycle."), ("twirl_havoc.webp", "HAVOC engaged.")],
+            ("twirl_motion.webp", "One LFO cycle."), ("twirl_havoc.webp", "HAVOC engaged."),
+            ("twirl_mod.webp", "MOD open along the bottom: the seven sources, the LFO's settings, and the knobs it moves.")],
     quick=["Insert TWiRL on guitar or keys.", "MIX at 50% for chorus, 100% for vibrato.", "Set SPEED and DEPTH.", "Press HAVOC for the rotary rush."],
     how=[("Pitch from the clock", "DEPTH moves the chip's clock up to an octave either way, so it bends like real tape or a bucket-brigade."),
          ("HAVOC RAMP", "RAMP sets how long it takes to spin up; it coasts down 1.5 times slower, like a rotor."),
@@ -586,7 +613,8 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="hiraeth", name="HiRAETH", accent="#7B89B7", kind="fx", motion="hiraeth",
-    tagline="Three cards for longing: bowed swells, memories that age, and chorus that melts away.",
+    what="SWELL, TAPE + CHORUS CHAIN",
+    tagline="A Hopelandic-inspired nostalgia playground: bowed swells into tape emulation into a chorus that disintegrates into a reverb.",
     intro=[
         "HiRAETH chains three effects that each change the longer a note lives. BOW removes your pick attack "
         "and swells notes in like a bowed string. FADE ages a note as it rings, from fresh to worn tape. "
@@ -594,7 +622,8 @@ dict(
         "Each card has its own ON switch and can be minimised, so you can use one, two or all three.",
     ],
     images=[("hiraeth_default.webp", "BOW, FADE and DiSiNTEGRATE side by side."),
-            ("hiraeth_motion.webp", "Each card's shape across a note's life."), ("hiraeth_glacier.webp", "The GLACIER preset.")],
+            ("hiraeth_motion.webp", "Each card's shape across a note's life."), ("hiraeth_glacier.webp", "The GLACIER preset."),
+            ("hiraeth_mod.webp", "MOD open along the bottom: the seven sources, the LFO's settings, and the knobs it moves.")],
     quick=["Insert HiRAETH on guitar, keys or vocals.", "Pick a preset, or switch cards on one at a time.", "Hold notes: each card shows what it is doing as the note ages.", "Set OUTPUT in the header."],
     how=[
         ("Lookahead attack removal", "BOW looks 6 ms ahead to dip the gain before each pick attack, then swells the note in."),
@@ -639,7 +668,8 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="info", name="iNFO", accent="#F6AE28", kind="fx", motion="info",
-    tagline="A listening plug-in: key, chord, note, tuning, tempo and loudness, read live from your audio.",
+    what="AUDIO ANALYSER",
+    tagline="Tells you the key, chord, note, tuning, tempo and loudness of whatever is playing, live.",
     intro=[
         "iNFO listens and tells you what it hears. Put it on any track or the master and it shows the key, the "
         "chord, the single note being played (and how far it is from in tune), the tempo, the tuning of the whole "
@@ -693,7 +723,8 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="relic", name="RELiC", accent="#519E8A", kind="fx", motion="relic",
-    tagline="A tape loop that slowly wears away, flake by flake, until only a husk is left.",
+    what="DECAYING TAPE LOOP",
+    tagline="Capture a loop and listen to it wear away over minutes, flake by flake, into a reverb.",
     intro=[
         "RELiC plays your audio from a loop of old tape whose coating crumbles each time it passes the head. "
         "Small holes appear, grow and join, the sound dulls and wobbles, and over minutes the loop turns into a "
@@ -704,7 +735,8 @@ dict(
     images=[("relic_wearing.webp", "The loop as a block of tape: squares are fresh, diamonds worn, dots nearly gone."),
             ("relic_transients.webp", "TRANSIENTS on: the hits (triangles) hold on longest."),
             ("relic_motion.webp", "A cell's life, from fresh coating to gone."),
-            ("relic_live.webp", "LIVE mode."), ("relic_spring.webp", "SPRING on, with its TONE switch.")],
+            ("relic_live.webp", "LIVE mode."), ("relic_spring.webp", "SPRING on, with its TONE switch."),
+            ("relic_mod.webp", "MOD open along the bottom: the seven sources, the LFO's settings, and the knobs it moves.")],
     quick=[
         "Insert RELiC on a track, bus or send.",
         "In LOOP mode set BARS and press CAPTURE. With the host playing it starts on the next bar line.",
@@ -749,7 +781,8 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="silk", name="SiLK", accent="#B07BAC", kind="fx", motion="silk",
-    tagline="Smooths harsh resonances as they happen, cutting only the frequencies that stick out.",
+    what="RESONANCE SMOOTHER",
+    tagline="Finds harsh peaks and whistles as they happen and turns down only those frequencies.",
     intro=[
         "SiLK is a dynamic resonance smoother. Many times a second it looks at the whole spectrum, finds the "
         "frequencies that poke out above their neighbours (whistles, harsh vocal peaks, boxy room tones, ringing "
@@ -757,8 +790,8 @@ dict(
         "Unlike an EQ it moves with the music: a note that rings out is tamed, and the same frequency is left "
         "alone the moment it stops being a problem.",
     ],
-    images=[("silk_expanded.webp", "The square is your sound; the lilac tips are what SiLK is shaving off right now."),
-            ("silk_states.webp", "Off, then more depth, HARD mode, DELTA, and bypass.")],
+    images=[("silk_mod.webp", "The full panel with MOD open. The square is your sound; lilac tips are what SiLK is shaving off right now."),
+            ("silk_states.webp", "The square at rest, at more depth, in HARD mode, with DELTA, and bypassed.")],
     quick=[
         "Insert SiLK on a vocal, guitar, bus or anything that sounds harsh.",
         "Start from a preset such as DE-HARSH VOCAL or TAME GUITAR.",
@@ -795,7 +828,8 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="wilt", name="WiLT", accent="#F28583", kind="fx", motion="wilt",
-    tagline="Every note lives a flower's life: it blooms, droops, and sheds its petals as it rings.",
+    what="GRANULAR NOTE LIFE",
+    tagline="Hear a granular life cycle of your notes: they bloom with colour, wilt as pitch and tone droop, then drop and drift away on the wind.",
     intro=[
         "WiLT gives each note a life. As soon as you play, BLOSSOM opens a cloud of grains out of the note. As "
         "the note rings on, DROOP bends its pitch down, darkens it and lets it sag. Near the end, PETAL sheds "
@@ -806,7 +840,8 @@ dict(
     images=[("wilt_default.webp", "BLOSSOM, DROOP and PETAL: a flower opening, a stem bending, petals falling."),
             ("wilt_autumn.webp", "The AUTUMN preset late in a note's life."),
             ("wilt_fresh.webp", "A fresh note: every card a closed bud."),
-            ("wilt_all_minimized.webp", "All three cards minimised to their animations.")],
+            ("wilt_all_minimized.webp", "All three cards minimised to their animations."),
+            ("wilt_mod.webp", "MOD open along the bottom: the seven sources, the LFO's settings, and the knobs it moves.")],
     quick=["Insert WiLT on guitar, keys, vocals or synths.", "Set LIFE in the header: how long a note takes to live its whole life.", "Hold a note and watch it bloom, droop and shed.", "Pick a preset such as TIME-LAPSE or PRESSED FLOWER, or switch cards on one at a time."],
     how=[
         ("One life for all three", "LIFE counts each note's age, and every card responds to the same clock. SEASON sets what resets it: each NOTE, each PHRASE, or each BAR (from the host's position)."),
@@ -857,7 +892,8 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="mirage", name="MiRAGE", accent="#F26419", kind="fx", motion="mirage",
-    tagline="Hold a note past the horizon and it starts to shimmer, blur and waver like air over hot ground.",
+    what="HELD-NOTE SHIMMER",
+    tagline="Shimmer, blur and turn up the heat on long held notes.",
     intro=[
         "MiRAGE leaves short notes alone. Hold a note past the HORIZON and it starts to heat up: SHIMMER lifts a "
         "halo an octave or a fifth above it, HAZE blurs its detail like hot air, and WAVER makes its pitch swim.",
@@ -867,7 +903,8 @@ dict(
     images=[("mirage_default.webp", "SHIMMER, HAZE and WAVER: rising sparks, a hazy sun and wavering lines."),
             ("mirage_oasis.webp", "The OASIS preset."),
             ("mirage_fresh.webp", "A fresh note: cold and clear."),
-            ("mirage_all_minimized.webp", "All three cards minimised.")],
+            ("mirage_all_minimized.webp", "All three cards minimised."),
+            ("mirage_mod.webp", "MOD open along the bottom: the seven sources, the LFO's settings, and the knobs it moves.")],
     quick=["Insert MiRAGE on a lead, pad, vocal or guitar.", "Play short notes: nothing happens. Hold a long one: it heats up.", "Set HORIZON for how long a note must ring first, and RISE for how quickly it heats.", "Try DESERT ROAD or LONG EXPOSURE."],
     how=[
         ("Heat", "Heat is how far a note has rung past HORIZON, rising to full over RISE. HEAT BY sets what starts a fresh, cold note: each NOTE, each PHRASE or each BAR."),
@@ -917,7 +954,8 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="cinder", name="CiNDER", accent="#E4572E", kind="fx", motion="cinder",
-    tagline="Your playing feeds a fire: hard hits throw sparks, the fire glows hotter, and it cools to ash.",
+    what="DYNAMIC SATURATION",
+    tagline="Dynamic saturation that heats up the more fuel you give it: hear it crackle the harder you hit, and lose its fidelity as it turns to ash.",
     intro=[
         "CiNDER keeps a fire going under your sound. Playing stokes it, hard attacks throw fuel on at once, and "
         "when you ease off it slowly cools. Three cards follow that one fire.",
@@ -927,7 +965,8 @@ dict(
     images=[("cinder_default.webp", "SPARK, GLOW and ASH: a spark on its track, a glowing coal, a block of ash."),
             ("cinder_campfire.webp", "The CAMPFIRE preset."),
             ("cinder_attack.webp", "A hard attack: sparks fly and the coal flares."),
-            ("cinder_cooling.webp", "Cooling: the coal dims and the ash crumbles.")],
+            ("cinder_cooling.webp", "Cooling: the coal dims and the ash crumbles."),
+            ("cinder_mod.webp", "MOD open along the bottom: the seven sources, the LFO's settings, and the knobs it moves.")],
     quick=["Insert CiNDER on drums, bass, guitar or a bus.", "Play: dig in harder to stoke the fire.", "Set STOKE for how readily playing builds the fire and COOL for how slowly it dies.", "Try CAMPFIRE, BLOWTORCH or LAST LIGHT."],
     how=[
         ("One fire", "The fire runs from cold to roaring. It catches in 2 s at STOKE 0 and 0.2 s at 100, and cools over COOL. Every card reads the same fire."),
@@ -977,7 +1016,8 @@ dict(
 # ---------------------------------------------------------------------------
 dict(
     slug="flicker", name="FLiCKER", accent="#F26419", kind="mfx", motion="flicker",
-    tagline="Stutter house in one place: beat repeats, gate and pump, and delay or reverb throws, all played from the mod wheel.",
+    what="STUTTER, GATE + THROWS",
+    tagline="Beat repeats, rhythmic gate and pump, and delay or reverb throws, ridden from the mod wheel.",
     intro=[
         "FLiCKER puts the classic stutter-house moves side by side. STUTTER repeats a slice of the beat, GATE + "
         "PUMP chops and ducks the sound in rhythm, and THROW sends bits of it into a delay or reverb that rings out.",
@@ -1046,6 +1086,65 @@ dict(
           "AUTO PUMP builds the pump by itself with ENV over 4 bars and swells the throws with the LFO; the wheel deepens the gate.",
           "Turn MIDI on and play short notes on the beat for stutters exactly where you want them."],
     specs=[("Type", "MIDI-controlled effect (AU aumf), VST3, Standalone"), ("Input", "Audio; MIDI for the mod wheel and notes"), ("Output", "Stereo")],
+),
+
+# ---------------------------------------------------------------------------
+dict(
+    slug="wabi-sabi", name="WABi-SABi", accent="#F6AE28", kind="inst", motion="wabi",
+    what="AMBIENT DRONE INSTRUMENT",
+    tagline="Soft drones that age the longer you hold them, now and then break, and are mended with gold tones.",
+    intro=[
+        "WABi-SABi is an ambient instrument built on imperfection. Each key plays a slow, breathing drone made of a "
+        "few strands that drift gently out of tune with each other. Hold a note and it ages: it darkens, wobbles "
+        "like worn tape and gathers dust.",
+        "Now and then a sounding note breaks: it sinks into a short, smooth gap, and a soft gold tone fades into "
+        "the gap at a consonant interval, like the gold seams of a mended bowl. Play harder or hold longer and "
+        "notes break more often.",
+    ],
+    images=[("wabi_held.webp", "MATERiAL, PATiNA and KiNTSUGi: a breathing form, the same form slumped with age and dust, and gold seams where notes broke."),
+            ("wabi_default.webp", "At rest."),
+            ("wabi-sabi_mod.webp", "The MOD section open below the cards.")],
+    quick=["Load WABi-SABi as a software instrument.", "Hold a chord and wait: the drone blooms in over BLOOM ms.", "Keep holding: it darkens and wobbles with age, and now and then a note breaks and is mended with gold.", "Try MORNING TEA, GOLDEN REPAIR or LONG EXHALE."],
+    how=[
+        ("Three cards", "MATERiAL is the sound itself, PATiNA is how it ages, and KiNTSUGi is how it breaks and is mended. SPACE in the header sends it all into a hall."),
+        ("Keys can remember", "With PATiNA's MEMORY on, a key keeps half the age it reached, so the keys you play most sound the most worn. The wear is saved with the project; RESTORE clears it."),
+        ("Room to breathe", "MA lets the whole drone recede for a few seconds now and then, leaving space for the gold tones and the reverb."),
+    ],
+    groups=[
+        ("MATERiAL", [
+            ("MATERIAL", "BREATH / REED / PAPER / FELT / GLASS", "BREATH", "The kind of drone."),
+            ("BLOOM MS", "10-20000 ms", "2500", "How slowly a note swells in."),
+            ("FADE MS", "100-30000 ms", "6000", "How long it takes to fade after you let go."),
+            ("TONE", "0-100%", "45", "Brightness."),
+            ("FLAW", "0-100%", "35", "How far the strands drift out of tune with each other. 0 is perfectly in tune."),
+            ("AIR", "0-100%", "35", "Breath noise, tuned to the note."),
+            ("WIDTH", "0-100%", "70", "Stereo width."),
+        ]),
+        ("PATiNA", [
+            ("MEMORY", "OFF / LIVE / ALWAYS", "OFF", "Whether keys remember their age. LIVE only remembers while the transport is stopped or recording."),
+            ("RESTORE", "-", "-", "Clears every key's remembered wear."),
+            ("AGE S", "5-300 s", "40", "How long a held note takes to age fully."),
+            ("DARKEN", "0-100%", "50", "How dark an old note gets."),
+            ("WOBBLE", "0-100%", "30", "Worn-tape pitch and level wobble as it ages."),
+            ("DUST", "0-100%", "25", "Dusty crackle that gathers on old notes."),
+        ]),
+        ("KiNTSUGi", [
+            ("SEAMS", "OCTAVES / FIFTHS / OPEN", "FIFTHS", "The intervals the gold tones use."),
+            ("BREAK", "0-100%", "30", "How often notes break. Harder-played and older notes break more."),
+            ("GOLD", "0-100%", "60", "Level of the gold tones."),
+            ("RING MS", "500-12000 ms", "4000", "How long a gold tone rings into the space."),
+            ("SHIMMER", "0-100%", "30", "A gentle beating in the gold."),
+            ("MA", "0-100%", "0", "How often the drone steps back to leave silence."),
+        ]),
+        ("HEADER", [
+            ("SPACE", "0-100%", "50", "Hall reverb; the gold sits deeper in it."),
+            ("OUTPUT DB", "-24 to +12 dB", "0", "Final level."),
+        ]),
+    ],
+    tips=["BREAK 0 gives a pure, slowly ageing pad with no gaps.",
+          "MEMORY ALWAYS on a piece you return to lets the instrument wear in over days.",
+          "GLASS with SEAMS OCTAVES and a long RING is the most bell-like; FELT is the softest."],
+    specs=[("Type", "Instrument (AU aumu), VST3, Standalone"), ("Input", "MIDI"), ("Output", "Stereo")],
 ),
 
 ]

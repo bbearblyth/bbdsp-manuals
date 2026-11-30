@@ -161,6 +161,13 @@ MOTIONS = {
 <animateTransform attributeName="transform" type="translate" calcMode="discrete" dur="3.2s" repeatCount="indefinite"
  values="50 130;72 130;94 130;116 130;116 130;116 130;116 130;116 130;138 130;160 130;182 130;182 130" keyTimes="0;.1;.2;.3;.4;.48;.56;.64;.72;.82;.9;1"/>
 <animate attributeName="height" calcMode="discrete" dur="3.2s" repeatCount="indefinite" values="40;40;40;40;30;20;12;40;40;40;40;40" keyTimes="0;.1;.2;.3;.4;.48;.56;.64;.72;.82;.9;1"/></rect>"""),
+"wabi": svg (f"""
+<line x1="40" y1="196" x2="200" y2="196" stroke="{G}" stroke-width="3"/>
+<ellipse cx="120" cy="128" rx="62" ry="58" fill="{C}"><animate attributeName="ry" values="58;58;52;58" keyTimes="0;.3;.8;1" dur="8s" repeatCount="indefinite"/></ellipse>
+<path d="M92 84 L110 112 L102 136 L124 158 L120 184" fill="none" stroke="var(--accent)" stroke-width="5" stroke-dasharray="120" stroke-dashoffset="120">
+<animate attributeName="stroke-dashoffset" values="120;120;0;0;120" keyTimes="0;.35;.55;.9;1" dur="8s" repeatCount="indefinite"/></path>
+<path d="M150 92 L138 118 L156 140" fill="none" stroke="var(--accent)" stroke-width="5" stroke-dasharray="60" stroke-dashoffset="60">
+<animate attributeName="stroke-dashoffset" values="60;60;0;0;60" keyTimes="0;.55;.7;.9;1" dur="8s" repeatCount="indefinite"/></path>"""),
 "silk": svg (f"""
 <polygon fill="var(--accent)" points="70,70 100,70 110,26 120,70 170,70 170,140 214,150 170,160 170,170 132,170 124,214 116,170 70,170">
 <animate attributeName="points" dur="4s" repeatCount="indefinite" keyTimes="0;.15;.6;1"
@@ -217,6 +224,11 @@ def page (fname, title_text, body, active="", style="", desc=""):
 <footer class="foot"><div class="wrap">{mark (14)}<span>BB DSP · Digital Sonic Playground</span><span class="sp"></span><span>AU · VST3 · Standalone · macOS</span></div></footer>
 <script src="assets/site.js?v={asset_version ("site.js")}"></script>
 </body></html>"""
+    # Images get a content hash too, so a re-rendered screenshot never shows from the browser cache.
+    def stamp (m):
+        import hashlib
+        with open (os.path.join (OUT, m.group (1)), "rb") as im: return f'src="{m.group (1)}?v={hashlib.sha1 (im.read()).hexdigest()[:8]}"'
+    doc = re.sub (r'src="(img/[^"?]+)"', stamp, doc)
     with open (os.path.join (OUT, fname), "w") as f: f.write (doc)
 
 def lcd (value, wide=False):
@@ -230,6 +242,7 @@ def build_home():
         cards.append (f"""<a class="pcard" href="{p['slug']}.html" data-kind="{p['kind']}" style="{accent_vars (p['accent'])}">
 <div class="pcard-h">{mark()}{title (p['name'])}<span class="chip">{KINDS[p['kind']]}</span></div>
 <div class="pcard-img{' dark' if p.get('dark') else ''}"><img src="img/{p['slug']}/{img}" alt="{html.escape (p['name'])} interface" loading="lazy"></div>
+<p class="what">{html.escape (p['what'])}</p>
 <p>{html.escape (p['tagline'])}</p></a>""")
     kinds = [("all", "ALL")] + [(k, v) for k, v in KINDS.items()]
     seg = "".join (f'<button type="button" data-filter="{k}"{" class=\"on\"" if k == "all" else ""}>{v}</button>' for k, v in kinds)
@@ -280,7 +293,7 @@ def build_start():
     modtbl = "".join (f'<div class="row"><div class="rn">{title (n)}</div><div class="rv">{lcd (v.upper()) if v != "-" else ""}</div><div class="rd">{html.escape (d)}</div></div>' for n, v, d in modrows)
     places = [
         ("AUDIO FX", "Insert in an Audio FX slot on any audio or instrument track.", "QUiVER, REVERiE, iONiSE, RiPPLE, iNHALE, iNTERLUDE, TWiRL, HiRAETH, iNFO, RELiC, SiLK, WiLT, MiRAGE, CiNDER"),
-        ("INSTRUMENT", "Load as the track's software instrument.", "BOREALiS"),
+        ("INSTRUMENT", "Load as the track's software instrument.", "BOREALiS, WABi-SABi"),
         ("MIDI FX", "Insert in the MIDI FX slot above the instrument. Its CC output reaches the instrument on the same track only.", "PiPELiNE"),
         ("MIDI-CONTROLLED FX", "In Logic, load in a Software Instrument track's INSTRUMENT slot under AU MIDI-controlled Effects, then pick the audio source in the plug-in header's Side Chain menu.", "PRiSM, BLiP and FLiCKER (both on audio tracks: pick a MIDI track in Side Chain for BLiP's pads or FLiCKER's mod wheel)"),
     ]
@@ -307,6 +320,11 @@ def build_start():
 <h2 class="sec" id="mod">{mark()}<span>MOD: MOVE ANY KNOB</span></h2>
 <div class="card"><p>Every BB DSP plug-in (apart from iNFO and PiPELiNE) has the same <b>MOD</b> section: four macros, an LFO, a drawn envelope and a euclidean rhythm, each of which can move any knob. The knobs themselves never move, so host automation still works, and taking a knob off a source's list puts it straight back. The MOD button only shows or hides the section: whatever is set up keeps running. Assignments and the drawn shape are saved with your session; factory presets start with nothing modulated.</p></div>
 <figure class="main-shot"><div class="shot"><img src="img/mod/mod.webp" alt="The MOD section under CiNDER's three cards, with the LFO shown and the knob it moves listed" loading="lazy"></div><figcaption>The MOD section along the bottom of CiNDER: the seven sources, the LFO's settings and wave, and the knob it moves.</figcaption></figure>
+<div class="gallery">
+<figure><div class="shot"><img src="img/mod/mod_macro.webp" alt="The four macro knobs" loading="lazy"></div><figcaption>MACRO 1-4: plain knobs you (or the host, or the mod wheel on FLiCKER) turn by hand.</figcaption></figure>
+<figure><div class="shot"><img src="img/mod/mod_env_drawn.webp" alt="A drawn envelope shape" loading="lazy"></div><figcaption>ENV: drag across it to draw a shape, played over LENGTH on its own, on each new note, or on each EUCLID hit.</figcaption></figure>
+<figure><div class="shot"><img src="img/mod/mod_euclid.webp" alt="A euclidean rhythm circle" loading="lazy"></div><figcaption>EUCLID: STEPS round the circle, HITS spread evenly as diamonds, ROTATE turns the pattern.</figcaption></figure>
+</div>
 <div class="card table">{modtbl}</div>
 
 <h2 class="sec">{mark()}<span>READING THE COLOURS</span></h2>
@@ -352,7 +370,7 @@ def build_plugin (p, prev, nxt):
     body = f"""
 <section class="phero wrap">
 <div class="phero-txt">
-<p class="eyebrow">{mark()}<span>{KINDS[p['kind']]}</span></p>
+<p class="eyebrow">{mark()}<span>{KINDS[p['kind']]} · {html.escape (p['what'])}</span></p>
 <h1 class="pname{' grad' if p.get('spectrum') else ''}">{title (p['name'])}</h1>
 <p class="lede">{html.escape (p['tagline'])}</p>
 <p class="chips"><span class="chip">AU</span><span class="chip">VST3</span><span class="chip">STANDALONE</span></p>

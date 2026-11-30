@@ -2,11 +2,11 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RELiC Manual · BB DSP</title>
-<meta name="description" content="A tape loop that slowly wears away, flake by flake, until only a husk is left.">
+<meta name="description" content="Capture a loop and listen to it wear away over minutes, flake by flake, into a reverb.">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=94354b3f">
+<link rel="stylesheet" href="assets/site.css?v=3c2e092e">
 </head><body style="--accent:#519E8A;--accent-ink:#447E6E;--accent-lcd:#519E8A;--accent-on:#1E1C18;--accent-soft:#E3EDE7;">
 <header class="top"><div class="wrap top-in">
 <a class="brand" href="index.html"><svg class="logo" viewBox="280 185 1390 1410" role="img" aria-label="BB DSP">
@@ -31,9 +31,9 @@
 <main>
 <section class="phero wrap">
 <div class="phero-txt">
-<p class="eyebrow"><svg class="mk" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" transform="rotate(45 10 10)" fill="var(--accent)"/></svg><span>AUDIO FX</span></p>
+<p class="eyebrow"><svg class="mk" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" transform="rotate(45 10 10)" fill="var(--accent)"/></svg><span>AUDIO FX · DECAYING TAPE LOOP</span></p>
 <h1 class="pname"><span class="t"><span class="sr">RELiC</span><span aria-hidden="true">REL<svg class="li" viewBox="0 0 68 80"><path d="M3 24h30v41h17v15H1V65h17V39H3z"/><path d="M25.5 0l8 8-8 8-8-8z"/></svg>C</span></span></h1>
-<p class="lede">A tape loop that slowly wears away, flake by flake, until only a husk is left.</p>
+<p class="lede">Capture a loop and listen to it wear away over minutes, flake by flake, into a reverb.</p>
 <p class="chips"><span class="chip">AU</span><span class="chip">VST3</span><span class="chip">STANDALONE</span></p>
 </div>
 <div class="phero-motion"><svg class="motion" viewBox="0 0 240 240" aria-hidden="true">
@@ -160,13 +160,13 @@
 <animate attributeName="height" values="16;16;11;4;0;16" keyTimes="0;0.58;0.66;0.78;0.86;1" dur="9s" repeatCount="indefinite"/></rect>
 <rect x="24" y="60" width="4" height="124" fill="var(--accent)"><animate attributeName="x" values="24;212" dur="1.5s" repeatCount="indefinite"/></rect></svg></div>
 </section>
-<section class="wrap"><figure class="main-shot"><div class="shot"><img src="img/relic/relic_wearing.webp" alt="The loop as a block of tape: squares are fresh, diamonds worn, dots nearly gone."></div><figcaption>The loop as a block of tape: squares are fresh, diamonds worn, dots nearly gone.</figcaption></figure></section>
+<section class="wrap"><figure class="main-shot"><div class="shot"><img src="img/relic/relic_wearing.webp?v=1ff7bc7b" alt="The loop as a block of tape: squares are fresh, diamonds worn, dots nearly gone."></div><figcaption>The loop as a block of tape: squares are fresh, diamonds worn, dots nearly gone.</figcaption></figure></section>
 <div class="wrap layout">
 <aside class="toc"><div><a href="#overview"><span class="t"><span class="sr">OVERVIEW</span><span aria-hidden="true">OVERVIEW</span></span></a><a href="#quick"><span class="t"><span class="sr">QUICK START</span><span aria-hidden="true">QUICK START</span></span></a><a href="#how"><span class="t"><span class="sr">HOW IT WORKS</span><span aria-hidden="true">HOW IT WORKS</span></span></a><a href="#controls"><span class="t"><span class="sr">CONTROLS</span><span aria-hidden="true">CONTROLS</span></span></a><a href="#tips"><span class="t"><span class="sr">TIPS</span><span aria-hidden="true">TIPS</span></span></a><a href="#specs"><span class="t"><span class="sr">SPECS</span><span aria-hidden="true">SPECS</span></span></a></div></aside>
 <article class="doc">
 <h2 class="sec" id="overview"><svg class="mk" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" transform="rotate(45 10 10)" fill="var(--accent)"/></svg><span>OVERVIEW</span></h2>
 <div class="prose"><p><span class="t"><span class="sr">RELiC</span><span aria-hidden="true">REL<svg class="li" viewBox="0 0 68 80"><path d="M3 24h30v41h17v15H1V65h17V39H3z"/><path d="M25.5 0l8 8-8 8-8-8z"/></svg>C</span></span> plays your audio from a loop of old tape whose coating crumbles each time it passes the head. Small holes appear, grow and join, the sound dulls and wobbles, and over minutes the loop turns into a fragile husk of fragments. A reverb behind it smooths the ruins into a wash.</p><p>In LOOP mode you capture a few bars and listen to them decay. In LIVE mode your playing runs through a worn loop that keeps on decaying, with ECHO leaving earlier passes on the tape.</p></div>
-<div class="gallery"><figure><div class="shot"><img src="img/relic/relic_transients.webp" alt="TRANSIENTS on: the hits (triangles) hold on longest." loading="lazy"></div><figcaption>TRANSIENTS on: the hits (triangles) hold on longest.</figcaption></figure><figure><div class="shot"><img src="img/relic/relic_motion.webp" alt="A cell&#x27;s life, from fresh coating to gone." loading="lazy"></div><figcaption>A cell&#x27;s life, from fresh coating to gone.</figcaption></figure><figure><div class="shot"><img src="img/relic/relic_live.webp" alt="LIVE mode." loading="lazy"></div><figcaption>LIVE mode.</figcaption></figure><figure><div class="shot"><img src="img/relic/relic_spring.webp" alt="SPRING on, with its TONE switch." loading="lazy"></div><figcaption>SPRING on, with its TONE switch.</figcaption></figure></div>
+<div class="gallery"><figure><div class="shot"><img src="img/relic/relic_transients.webp?v=305a150f" alt="TRANSIENTS on: the hits (triangles) hold on longest." loading="lazy"></div><figcaption>TRANSIENTS on: the hits (triangles) hold on longest.</figcaption></figure><figure><div class="shot"><img src="img/relic/relic_motion.webp?v=708093a6" alt="A cell&#x27;s life, from fresh coating to gone." loading="lazy"></div><figcaption>A cell&#x27;s life, from fresh coating to gone.</figcaption></figure><figure><div class="shot"><img src="img/relic/relic_live.webp?v=df18b93f" alt="LIVE mode." loading="lazy"></div><figcaption>LIVE mode.</figcaption></figure><figure><div class="shot"><img src="img/relic/relic_spring.webp?v=84475fde" alt="SPRING on, with its TONE switch." loading="lazy"></div><figcaption>SPRING on, with its TONE switch.</figcaption></figure><figure><div class="shot"><img src="img/relic/relic_mod.webp?v=b336cba8" alt="MOD open along the bottom: the seven sources, the LFO&#x27;s settings, and the knobs it moves." loading="lazy"></div><figcaption>MOD open along the bottom: the seven sources, the LFO&#x27;s settings, and the knobs it moves.</figcaption></figure></div>
 <h2 class="sec" id="quick"><svg class="mk" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" transform="rotate(45 10 10)" fill="var(--accent)"/></svg><span>QUICK START</span></h2>
 <ol class="steps"><li><span class="n">01</span><span>Insert <span class="t"><span class="sr">RELiC</span><span aria-hidden="true">REL<svg class="li" viewBox="0 0 68 80"><path d="M3 24h30v41h17v15H1V65h17V39H3z"/><path d="M25.5 0l8 8-8 8-8-8z"/></svg>C</span></span> on a track, bus or send.</span></li><li><span class="n">02</span><span>In LOOP mode set BARS and press CAPTURE. With the host playing it starts on the next bar line.</span></li><li><span class="n">03</span><span>Let it play. EROSION sets how fast it wears; at the default 35 a 4-bar loop is a husk in about four and a half minutes.</span></li><li><span class="n">04</span><span>Press RESTORE TAPE for fresh coating, or CAPTURE again for new audio.</span></li></ol>
 <h2 class="sec" id="how"><svg class="mk" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" transform="rotate(45 10 10)" fill="var(--accent)"/></svg><span>HOW IT WORKS</span></h2>
