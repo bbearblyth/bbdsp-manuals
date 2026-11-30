@@ -36,7 +36,7 @@ dict(
     how=[
         ("Wires decide the order", "Each column starts from its own INPUT, and cards stacked in a column feed each other top to bottom. Drag from a card's right or bottom output to another card's left or top input to split a part into two chains or merge two into one. A card with nothing wired out of it goes straight to your instrument."),
         ("Locked to the host", "Anything rhythmic (repeats, arps, Euclidean patterns, sequencers, LFOs) follows the host's tempo and bar position, so it stays in time when you start playback mid-song."),
-        ("Drag out MIDI", "Generators with a DRAG button (Brownian, Melodifier) let you drag what they made straight into your arrangement as a MIDI region."),
+        ("Drag out MIDI", "Generators with a DRAG button (Brownian, Melodifier) let you drag what they made straight into your arrangement as a MIDI region, at your session's tempo."),
         ("CC output", "LFO, Envelope and Step Sequencer can send MIDI CC, pitch bend or channel pressure. In Logic these reach the instrument on the same track only."),
     ],
     groups=[
@@ -59,11 +59,11 @@ dict(
             ("EUCLIDEAN", "-", "-", "Five lanes of evenly spread rhythms. Each lane has STEPS, HITS, ROTATE and its own note."),
         ]),
         ("EXPRESSION CARDS", [
-            ("GLIDE", "-", "-", "Portamento between notes, as pitch BEND or RETRIGGER, with a curve and per-voice channels."),
+            ("GLIDE", "-", "-", "Portamento between notes, as pitch BEND or RETRIGGER, with a curve and per-voice channels. The SYNC key beside TIME locks the glide to a note value."),
             ("VIBRATO", "-", "-", "Per-note vibrato over MPE. DELAY and FADE let it creep in; HUMANIZE keeps the voices apart."),
             ("TUNER", "31 tunings", "-", "Plays in other tunings by bending each voice on its own channel. The TUNING menu is grouped by family: just intonation, ancient Greek, medieval and Renaissance meantones, Baroque well-temperaments, Arabic, Persian and Turkish scales, gamelan slendro and pelog, Thai, Highland bagpipe, the harmonic series and blues."),
-            ("LFO", "-", "-", "A free or synced wave sent as CC, pitch bend or pressure. LEARN maps it to a target."),
-            ("ENVELOPE", "-", "-", "A drawn breakpoint shape fired by each note, sent as CC, pitch bend or pressure."),
+            ("LFO", "-", "-", "A free or synced wave sent as CC, pitch bend or pressure. The SYNC key beside RATE switches between Hz and note values. LEARN maps it to a target."),
+            ("ENVELOPE", "-", "-", "A drawn breakpoint shape fired by each note, sent as CC, pitch bend or pressure. The SYNC key beside LENGTH sets it in milliseconds or note values."),
             ("STEP SEQUENCER", "-", "-", "A bar of steps that gates velocity, notes or sends CC each step."),
         ]),
     ],
@@ -1092,7 +1092,7 @@ dict(
 
 # ---------------------------------------------------------------------------
 dict(
-    slug="wabi-sabi", name="WABi-SABi", accent="#F6AE28", kind="inst", motion="wabi",
+    slug="wabi-sabi", name="WABi-SABi", accent="#F6AE28", kind="inst", motion="wabi", dark=True,
     what="AMBIENT DRONE INSTRUMENT",
     tagline="Soft drones that age the longer you hold them, now and then break, and are mended with gold tones.",
     intro=[
