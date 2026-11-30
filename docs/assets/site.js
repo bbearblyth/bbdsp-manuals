@@ -5,7 +5,7 @@
     var b = e.target.closest ("button"); if (!b) return;
     seg.querySelectorAll ("button").forEach (function (x) { x.classList.toggle ("on", x === b); });
     var k = b.dataset.filter;
-    document.querySelectorAll (".pcard").forEach (function (c) { c.hidden = k !== "all" && c.dataset.kind !== k; });
+    document.querySelectorAll (".pcard").forEach (function (c) { c.hidden = k !== "all" && c.dataset.kind !== k && !(k === "fx" && c.dataset.kind === "mfx"); });   // MIDI-controlled FX are audio FX too
   });
 
   var links = document.querySelectorAll (".toc a");
