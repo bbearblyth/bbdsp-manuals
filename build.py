@@ -8,6 +8,7 @@ colour maths and the small text-free animations shown on each page.
 """
 import html, os, re
 from content import PLUGINS, KINDS
+PLUGINS = sorted (PLUGINS, key=lambda p: p['name'].lower())   # alphabetical everywhere: home grid and previous / next
 
 OUT = os.path.join (os.path.dirname (os.path.abspath (__file__)), "docs")
 
@@ -318,7 +319,7 @@ def build_start():
 <div class="card table">{tbl}</div>
 
 <h2 class="sec" id="mod">{mark()}<span>MOD: MOVE ANY KNOB</span></h2>
-<div class="card"><p>Every BB DSP plug-in (apart from iNFO and PiPELiNE) has the same <b>MOD</b> section: four macros, an LFO, a drawn envelope and a euclidean rhythm, each of which can move any knob. The knobs themselves never move, so host automation still works, and taking a knob off a source's list puts it straight back. The MOD button only shows or hides the section: whatever is set up keeps running. Assignments and the drawn shape are saved with your session; factory presets start with nothing modulated.</p></div>
+<div class="card"><p>Every BB DSP plug-in (apart from iNFO) has the same <b>MOD</b> section: four macros, an LFO, a drawn envelope and a euclidean rhythm, each of which can move any knob. The knobs themselves never move, so host automation still works, and taking a knob off a source's list puts it straight back. The MOD button only shows or hides the section: whatever is set up keeps running. Assignments and the drawn shape are saved with your session; factory presets start with nothing modulated.</p></div>
 <figure class="main-shot"><div class="shot"><img src="img/mod/mod.webp" alt="The MOD section under CiNDER's three cards, with the LFO shown and the knob it moves listed" loading="lazy"></div><figcaption>The MOD section along the bottom of CiNDER: the seven sources, the LFO's settings and wave, and the knob it moves.</figcaption></figure>
 <div class="gallery">
 <figure><div class="shot"><img src="img/mod/mod_macro.webp" alt="The four macro knobs" loading="lazy"></div><figcaption>MACRO 1-4: plain knobs you (or the host, or the mod wheel on FLiCKER) turn by hand.</figcaption></figure>
@@ -387,7 +388,7 @@ def build_plugin (p, prev, nxt):
 <h2 class="sec" id="quick">{mark()}<span>QUICK START</span></h2>
 <ol class="steps">{quick}</ol>
 <h2 class="sec" id="how">{mark()}<span>HOW IT WORKS</span></h2>
-<div class="hows">{how}{MOD_HOW if p['slug'] not in ("info", "pipeline") else ""}</div>
+<div class="hows">{how}{MOD_HOW if p['slug'] != "info" else ""}</div>
 <h2 class="sec" id="controls">{mark()}<span>CONTROLS</span></h2>
 <p class="hint">Values in the dark wells are the defaults.</p>
 {''.join (groups)}

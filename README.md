@@ -15,3 +15,7 @@ Screenshots in `docs/img/` are the plug-ins' own offscreen test renders, convert
 Check phone layout in WebKit (what iPhone browsers use):
 
     swiftc -O tools/webkitshot.swift -o /tmp/webkitshot && /tmp/webkitshot "http://localhost:8765/index.html" out.png 390
+
+PiPELiNE's opening picture comes from `tools/pipeline_showcase.cpp`: export PiPELiNE's committed code with
+`git archive HEAD | tar -x -C <scratch>`, copy the file into `<scratch>/Tests/`, add a console target for it
+alongside PipelineTests in that copy's CMakeLists, build, run it, then crop the left 928x928 and convert to WebP.

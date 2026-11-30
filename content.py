@@ -18,12 +18,14 @@ dict(
     tagline="Arpeggiator, strummer, harmoniser, chord trigger, melody generators and CC LFOs as cards you chain in any order.",
     intro=[
         "PiPELiNE is a chain of MIDI tools. Each tool is a card: an arpeggiator, a strummer, a harmoniser, "
-        "an LFO that draws CC curves, a melody generator, and more. Notes enter at the top-left card, pass "
-        "through each card in turn, and leave for your instrument.",
+        "an LFO that draws CC curves, a melody generator, and more. Notes come in through three INPUTs, "
+        "flow down through the cards you wire up (in one chain, or split and merged across several), and leave for your instrument.",
         "Because the order matters, the same cards can do very different jobs. A harmoniser before an "
         "arpeggiator arpeggiates the harmony; after it, every arpeggiated note gets its own harmony.",
     ],
-    images=[("pipeline_pads_complexity.webp", "PADS FROM and PRESET along the top; the Melodifier with COMPLEXITY thinning its phrase (thinned notes are outlines), and a Note Repeater held off by its pad."),
+    images=[("pipeline_showcase.webp", "Twelve cards on three inputs. The chord splits: down into the Strummer and across into the Arpeggiator. Lower down, the Glitch feeds sideways into the Glide, which also hears the Note Repeater above it."),
+            ("pipeline_pads_complexity.webp", "PADS FROM and PRESET along the top; the Melodifier opened with COMPLEXITY thinning its phrase (thinned notes are outlines), and a Note Repeater held off by its pad."),
+            ("pipeline_mod.webp", "MOD open along the bottom: the seven sources, the LFO's settings, and the knob it moves."),
             ("pipeline_cards.webp", "Every card open at once. Each card's colour marks what it is doing right now.")],
     quick=[
         "Put PiPELiNE in the MIDI FX slot of a software instrument track.",
@@ -32,7 +34,7 @@ dict(
         "Press MIN on a card to fold it down to just its animation.",
     ],
     how=[
-        ("Order is everything", "Notes are processed card by card, left to right, top to bottom. Re-order cards to change the result."),
+        ("Wires decide the order", "Each column starts from its own INPUT, and cards stacked in a column feed each other top to bottom. Drag from a card's right or bottom output to another card's left or top input to split a part into two chains or merge two into one. A card with nothing wired out of it goes straight to your instrument."),
         ("Locked to the host", "Anything rhythmic (repeats, arps, Euclidean patterns, sequencers, LFOs) follows the host's tempo and bar position, so it stays in time when you start playback mid-song."),
         ("Drag out MIDI", "Generators with a DRAG button (Brownian, Melodifier) let you drag what they made straight into your arrangement as a MIDI region."),
         ("CC output", "LFO, Envelope and Step Sequencer can send MIDI CC, pitch bend or channel pressure. In Logic these reach the instrument on the same track only."),
